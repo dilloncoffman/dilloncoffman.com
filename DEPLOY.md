@@ -20,7 +20,7 @@ The home page hides the listening block when those are missing, when Spotify ret
 4. Build settings:
    - Install command: `npm install`
    - Build command: `next build` (the default)
-   - Output directory: leave empty. Next.js does not use a static `public` output folder the way the old Gatsby site did.
+   - Output directory: leave empty. Next.js does not publish a static output folder.
    - Root directory: `./`
 5. Node.js version: **26.x**. That matches `engines` in `package.json` and `.node-version`. 26.x is the current LTS and Vercel's default. Set it under Project → Settings → Build and Deployment → Node.js Version if the import screen does not ask.
 
