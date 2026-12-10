@@ -69,4 +69,4 @@ My plan for [PlayRight](https://github.com/dilloncoffman/PlayRight) is still to 
 
 If you enjoy these posts and feel so inclined to support me, I would really appreciate it! Feel free to buy me a coffee 😄
 
-<a href="https://www.buymeacoffee.com/dilloncoffman" target="_blank" rel="noopener"><img src="https://bmc-cdn.nyc3.digitaloceanspaces.com/BMC-button-images/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
+<a href="https://www.buymeacoffee.com/dilloncoffman" target="_blank" rel="noopener"><img src="/images/buy-me-a-coffee.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>

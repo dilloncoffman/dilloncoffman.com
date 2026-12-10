@@ -18,8 +18,12 @@ export default function Music() {
         <>
           <p className="mb-2 text-xl">{videos.length} videos</p>
           <div className="my-2 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mb-8 md:grid-cols-3">
-            {videos.map((video) => (
-              <YouTubeCard key={video.id} video={video} />
+            {videos.map((video, index) => (
+              <YouTubeCard
+                key={video.id}
+                video={video}
+                loading={index < 3 ? "eager" : "lazy"}
+              />
             ))}
           </div>
         </>

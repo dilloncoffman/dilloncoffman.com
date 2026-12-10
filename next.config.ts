@@ -1,14 +1,9 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  // Serve image files as-is. Nothing on the site should hit /_next/image.
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "i.scdn.co",
-        pathname: "/**",
-      },
-    ],
+    unoptimized: true,
   },
   async redirects() {
     return [

@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { getAllPosts } from "../lib/blog"
 import getFormattedDateString from "../lib/getFormattedDateString"
@@ -17,7 +16,7 @@ export default function Blog() {
         Posts, check it:
       </h1>
       <div className="my-2 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mb-8 md:grid-cols-3">
-        {posts.map((post) => (
+        {posts.map((post, index) => (
           <Link
             href={`/blog/${post.slug}`}
             key={post.slug}
@@ -26,19 +25,14 @@ export default function Blog() {
             <article className="mx-auto w-full overflow-hidden rounded-lg bg-white shadow-lg md:max-w-xs">
               <div className="sm:aspect-video">
                 {post.cover && (
-                  <Image
+                  <img
                     alt={post.title}
                     src={post.cover}
                     width={800}
-                    height={800}
-                    unoptimized={post.cover.endsWith(".gif")}
-                    className="max-h-[173px] md:max-w-lg"
-                    style={{
-                      objectFit: "cover",
-                      objectPosition: "center",
-                      width: "100%",
-                      height: "100%",
-                    }}
+                    height={450}
+                    loading={index < 3 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="h-full max-h-[173px] w-full object-cover md:max-w-lg"
                   />
                 )}
               </div>

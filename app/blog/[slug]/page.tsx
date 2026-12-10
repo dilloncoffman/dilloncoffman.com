@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import PostBody from "../../components/PostBody"
 import { getAllPosts, getPost } from "../../lib/blog"
@@ -36,13 +35,15 @@ export default async function BlogPost({ params }: PageProps) {
       <article className="prose mx-auto space-y-2 overflow-hidden rounded-xl bg-white drop-shadow-xl lg:prose-lg">
         <div className="not-prose sm:hidden">
           {post.cover && (
-            <Image
+            <img
               src={post.cover}
               alt={post.title}
               width={800}
-              height={800}
-              unoptimized={post.cover.endsWith(".gif")}
-              className="mb-0 max-h-44 object-cover"
+              height={176}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="mb-0 max-h-44 w-full object-cover"
             />
           )}
         </div>

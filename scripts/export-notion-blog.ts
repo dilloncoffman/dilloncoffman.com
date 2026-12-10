@@ -96,6 +96,25 @@ function extensionFor(contentType: string, url: string): string {
   return ".bin"
 }
 
+/** Image and file URLs embedded in the page, plus any Notion-hosted file URL. */
+function collectAssetUrls(markdown: string): string[] {
+  const urls = new Set<string>()
+  const patterns = [
+    /!\[[^\]]*\]\((https?:\/\/[^)\s]+)/g,
+    /\b(?:src|poster)\s*=\s*["'](https?:\/\/[^"']+)["']/g,
+  ]
+  for (const pattern of patterns) {
+    for (const match of markdown.matchAll(pattern)) urls.add(match[1])
+  }
+  for (const match of markdown.matchAll(/https?:\/\/[^\s)"']+/g)) {
+    const url = match[0]
+    if (/amazonaws\.com|prod-files|notion-static|notion\.so/i.test(url)) {
+      urls.add(url)
+    }
+  }
+  return [...urls]
+}
+
 async function downloadAsset(
   url: string,
   destDir: string,
@@ -148,19 +167,19 @@ async function main() {
     const assetDir = path.join(publicBlog, slug)
     fs.mkdirSync(assetDir, { recursive: true })
 
-    const urls = new Set<string>()
-    for (const match of markdown.matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
-      urls.add(match[1])
-    }
-    for (const match of markdown.matchAll(/\bsrc="(https?:\/\/[^"]+)"/g)) {
-      urls.add(match[1])
-    }
+    const urls = collectAssetUrls(markdown)
 
     let index = 1
     for (const url of urls) {
       const filename = await downloadAsset(url, assetDir, `image-${index}`)
       markdown = markdown.split(url).join(`/blog/${slug}/${filename}`)
       index += 1
+    }
+
+    if (/amazonaws\.com|prod-files-secure|notion-static/i.test(markdown)) {
+      throw new Error(
+        `content/blog/${slug}.md still points at a remote Notion file. Those URLs expire, so the export stopped instead of leaving a hotlink.`,
+      )
     }
 
     let coverPath = ""

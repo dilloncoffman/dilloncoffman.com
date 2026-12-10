@@ -3,8 +3,10 @@ import getFormattedDateString from "../lib/getFormattedDateString"
 
 export function YouTubeCard({
   video,
+  loading = "lazy",
 }: {
   video: { id: string; title: string; publishedAt: string }
+  loading?: "eager" | "lazy"
 }) {
   const date = video.publishedAt ? new Date(video.publishedAt) : null
 
@@ -17,13 +19,13 @@ export function YouTubeCard({
     >
       <article className="mx-auto h-full max-h-[328px] w-full overflow-hidden rounded-lg bg-white shadow-lg [contain-intrinsic-size:320px] [content-visibility:auto] md:max-w-xs">
         <div className="bg-[#5c9ce0]">
-          {/* Committed snapshot, served as a static file with no image optimizer. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt={video.title}
             src={`/music/${video.id}.jpg`}
             width={640}
             height={480}
+            loading={loading}
+            decoding="async"
             className="max-h-[173px] w-full object-cover opacity-40 md:max-w-lg"
           />
         </div>

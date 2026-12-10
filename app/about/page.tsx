@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "../components/Link"
 
 export const metadata: Metadata = {
@@ -25,12 +24,14 @@ export default function About() {
         kinds of instruments and tries to read a lot of books on philosophy and
         life. Here he is trying to pet a Philly bookstore cat unsuccessfully:
       </p>
-      <Image
+      <img
         src="/images/dillon-bookstore-cat.png"
         width={600}
         height={600}
         alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
-        className="mx-auto rounded-xl"
+        className="mx-auto h-auto w-full max-w-[600px] rounded-xl"
+        loading="lazy"
+        decoding="async"
       />
       <h2 className="text-xl font-bold md:text-3xl">Hey there!</h2>
       <p className="text-base sm:text-xl">

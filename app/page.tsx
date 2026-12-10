@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { SiSpotify } from "react-icons/si"
 import Link from "./components/Link"
 import { getNowPlaying } from "./lib/spotify"
@@ -8,13 +7,15 @@ export default async function Home() {
 
   return (
     <main className="mx-auto min-h-[80vh] max-w-4xl space-y-2 px-2 py-4 sm:space-y-3 sm:px-6 md:px-4 md:py-4">
-      <Image
+      <img
         src="/images/dillon-memeoji.png"
         width={200}
         height={200}
         alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
         className="mx-auto rounded-full"
-        priority
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
       />
       <section className="text-center">
         <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
@@ -72,12 +73,14 @@ export default async function Home() {
             className="relative my-2 inline-flex w-full items-center gap-2 rounded-xl border-4 border-dillon-blue p-2 transition-shadow hover:shadow-lg sm:gap-4 sm:p-5"
           >
             <div className="w-16 sm:w-32">
-              <Image
+              <img
                 className="max-h-[173px] shadow-sm"
                 src={nowPlaying.albumImageUrl}
                 alt={nowPlaying.album}
                 width={300}
                 height={300}
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="flex-1">
