@@ -24,7 +24,7 @@ export default function Header() {
       >
         <NextLink
           href="/"
-          className="bg-gradient-to-t from-[#B3DEFF] to-transparent text-center text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:_#729BC7_1px_4px] sm:text-3xl md:text-4xl"
+          className="bg-linear-to-t from-[#B3DEFF] to-transparent text-center text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:#729BC7_1px_4px] sm:text-3xl md:text-4xl"
         >
           dillon coffman
         </NextLink>
@@ -77,7 +77,7 @@ export default function Header() {
             <NextLink
               onClick={toggleMobileMenu}
               href="/"
-              className="-m-1.5 bg-gradient-to-t from-[#B3DEFF] to-transparent p-1.5 text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:_#729BC7_1px_4px] sm:text-3xl md:text-4xl"
+              className="-m-1.5 bg-linear-to-t from-[#B3DEFF] to-transparent p-1.5 text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:#729BC7_1px_4px] sm:text-3xl md:text-4xl"
             >
               dillon coffman
             </NextLink>

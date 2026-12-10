@@ -49,4 +49,4 @@ YOUTUBE_API_KEY=... YOUTUBE_CHANNEL_PLAYLIST_ID=... npm run music:refresh
 
 ## Stack
 
-Next.js 16.5.1, React 19.3.1, and TypeScript 6.0.3 (newest release inside the range `eslint-config-next@16.5.1` accepts; TypeScript 7.0.2 is newer but outside that peer range). App Router, server components for pages and layouts. The header is a client component because the mobile menu is interactive. Tailwind 3. Blog markdown is rendered on the server with `gray-matter`, `react-markdown`, and `remark-gfm`.
+Next.js 16.5.1, React 19.3.1, and TypeScript 6.0.3 (newest release inside the range `eslint-config-next@16.5.1` accepts; TypeScript 7.0.2 is newer but outside that peer range). App Router, server components for pages and layouts. The header is a client component because the mobile menu is interactive. Tailwind CSS 4.3.5. Blog markdown is rendered on the server with `gray-matter`, `react-markdown`, and `remark-gfm`.

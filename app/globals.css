@@ -1,9 +1,41 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-dillon-gray: #e2e8f0;
+  --color-dillon-blue: #305479;
+  --color-dillon-link-blue: #0d96ff;
+  --color-dillon-slate: #729bc7;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 body {
   background-color: #e3ebf4;
+}
+
+/* The rule directly under the title is a sibling of the prose body.
+   The typography plugin's 3em hr margin opened a gap that was not
+   there before. Rules inside the post keep the plugin spacing. */
+.prose > hr {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .prose a {

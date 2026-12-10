@@ -74,7 +74,7 @@ export default async function Home() {
           >
             <div className="w-16 sm:w-32">
               <img
-                className="max-h-[173px] shadow-sm"
+                className="max-h-[173px] shadow-xs"
                 src={nowPlaying.albumImageUrl}
                 alt={nowPlaying.album}
                 width={300}

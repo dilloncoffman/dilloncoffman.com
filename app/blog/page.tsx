@@ -44,7 +44,7 @@ export default function Blog() {
                       post.date ? new Date(post.date) : null,
                     )}
                   </p>
-                  <p className="flex-shrink-0 md:mt-0">{post.readingTime}</p>
+                  <p className="shrink-0 md:mt-0">{post.readingTime}</p>
                 </div>
               </div>
             </article>
