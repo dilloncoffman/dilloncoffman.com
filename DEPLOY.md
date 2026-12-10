@@ -2,8 +2,6 @@
 
 The live site today is the Vercel project `notion-dilloncoffman-com-a9cw`, built from [notion.dilloncoffman.com](https://github.com/dilloncoffman/notion.dilloncoffman.com). Move the domain onto a new Vercel project that builds this repository. Do not keep serving the Notion app.
 
-This GitHub repo is also connected to the older Netlify site `dilloncoffman` (the Gatsby host). `netlify.toml` overrides that site's UI settings, which were `gatsby build`, publish directory `public`, and Node 12, so Netlify deploy previews build this Next.js app on Node 22. Production for the domain is still the Vercel project below. After the domain is on Vercel, disconnect the Netlify site if you do not want a second host.
-
 Runtime environment variables for the new project:
 
 | Name | Required | Purpose |
@@ -24,7 +22,7 @@ The home page hides the listening block when those are missing, when Spotify ret
    - Build command: `next build` (the default)
    - Output directory: leave empty. Next.js does not use a static `public` output folder the way the old Gatsby site did.
    - Root directory: `./`
-5. Node.js version: **22.x**. The app requires Node `>=20.9.0` (`engines` in `package.json`). 22.x matches current Vercel LTS choices and is what this change was built with. Set it under Project → Settings → Build and Deployment → Node.js Version if the import screen does not ask.
+5. Node.js version: **26.x**. That matches `engines` in `package.json` and `.node-version`. 26.x is the current LTS and Vercel's default. Set it under Project → Settings → Build and Deployment → Node.js Version if the import screen does not ask.
 
 ## 2. Environment variables
 

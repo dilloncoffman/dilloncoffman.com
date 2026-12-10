@@ -31,4 +31,3 @@ yarn-error.log*
 
 # gatsby leftovers
 .cache/
-.netlify

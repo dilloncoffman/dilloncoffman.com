@@ -1,9 +1,0 @@
-# Overrides the Netlify UI, which still has the old Gatsby settings
-# (build command `gatsby build`, publish directory `public`, Node 12).
-# Netlify file config wins over those UI values.
-[build]
-  command = "npm run build"
-  publish = ".next"
-
-[build.environment]
-  NODE_VERSION = "22"
