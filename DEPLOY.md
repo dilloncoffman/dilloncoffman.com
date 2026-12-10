@@ -1,6 +1,8 @@
 # Deploy dilloncoffman.com
 
-The live site today is the Vercel project `notion-dilloncoffman-com-a9cw`, built from [notion.dilloncoffman.com](https://github.com/dilloncoffman/notion.dilloncoffman.com). Move the domain onto a new project that builds this repository. Do not keep serving the Notion app.
+The live site today is the Vercel project `notion-dilloncoffman-com-a9cw`, built from [notion.dilloncoffman.com](https://github.com/dilloncoffman/notion.dilloncoffman.com). Move the domain onto a new Vercel project that builds this repository. Do not keep serving the Notion app.
+
+This GitHub repo is also connected to the older Netlify site `dilloncoffman` (the Gatsby host). `netlify.toml` overrides that site's UI settings, which were `gatsby build`, publish directory `public`, and Node 12, so Netlify deploy previews build this Next.js app on Node 22. Production for the domain is still the Vercel project below. After the domain is on Vercel, disconnect the Netlify site if you do not want a second host.
 
 Runtime environment variables for the new project:
 
