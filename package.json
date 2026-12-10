@@ -1,67 +1,52 @@
 {
   "name": "dilloncoffman.com",
+  "version": "1.0.0",
   "private": true,
-  "description": "Personal website redesign in July 2020 using Gatsby and Chakra UI",
-  "version": "0.1.0",
+  "description": "Dillon Coffman's personal site",
   "author": "Dillon Coffman",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "export:notion": "tsx scripts/export-notion-blog.ts",
+    "music:refresh": "tsx scripts/refresh-music.ts"
+  },
   "dependencies": {
-    "@chakra-ui/gatsby-plugin": "^2.0.1",
-    "@chakra-ui/icons": "^1.0.14",
-    "@chakra-ui/react": "^1.6.5",
-    "@emotion/react": "^11.4.0",
-    "@emotion/styled": "^11.3.0",
-    "framer-motion": "^4.1.17",
-    "gatsby": "^3.11.0",
-    "gatsby-awesome-pagination": "^0.3.6",
-    "gatsby-image": "^3.11.0",
-    "gatsby-plugin-google-analytics": "^3.11.0",
-    "gatsby-plugin-manifest": "^3.11.0",
-    "gatsby-plugin-offline": "^4.11.0",
-    "gatsby-plugin-react-helmet": "^4.11.0",
-    "gatsby-plugin-sharp": "^3.11.0",
-    "gatsby-plugin-typography": "^3.11.0",
-    "gatsby-remark-autolink-headers": "^4.8.0",
-    "gatsby-remark-copy-linked-files": "^4.8.0",
-    "gatsby-remark-embed-video": "^3.0.10",
-    "gatsby-remark-images": "^5.8.0",
-    "gatsby-remark-prismjs": "^5.8.0",
-    "gatsby-remark-responsive-iframe": "^4.8.0",
-    "gatsby-source-filesystem": "^3.11.0",
-    "gatsby-source-youtube-v3": "^3.0.1",
-    "gatsby-transformer-remark": "^4.8.0",
-    "gatsby-transformer-sharp": "^3.11.0",
-    "moment": "^2.27.0",
-    "prismjs": "^1.21.0",
-    "prop-types": "^15.7.2",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-helmet": "^6.1.0",
-    "react-social-icons": "^5.5.1",
-    "react-typography": "^0.16.19",
-    "typography": "^0.16.19",
-    "typography-theme-fairy-gates": "^0.16.19"
+    "@vercel/analytics": "^2.0.1",
+    "gray-matter": "^4.0.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
+    "rehype-raw": "^7.0.0",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "prettier": "2.3.2"
+    "@notionhq/client": "2.2.15",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.1",
+    "notion-to-md": "^3.1.10",
+    "postcss": "^8.5.6",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3"
   },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "MIT",
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/dilloncoffman/dilloncoffman.com"
-  },
-  "bugs": {
-    "url": "https://github.com/dilloncoffman/dilloncoffman.com/issues"
+  "overrides": {
+    "postcss-selector-parser": "6.1.6"
   }
 }

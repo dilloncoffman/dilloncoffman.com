@@ -1,4 +1,5 @@
-.cache
-package.json
-package-lock.json
+.next
+node_modules
 public
+package-lock.json
+data/music.json

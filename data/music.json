@@ -1,0 +1,586 @@
+{
+  "source": "Snapshot of the live dilloncoffman.com music page on 2026-12-10. Refresh with npm run music:refresh.",
+  "total": 116,
+  "videos": [
+    {
+      "id": "7jB-OP6vV0Q",
+      "title": "Be Sweet by Deep Sea Diver Guitar Cover",
+      "publishedAt": "2025-09-24"
+    },
+    {
+      "id": "UiRNHLd5ak4",
+      "title": "Give It Up by Goldensuns Guitar Cover",
+      "publishedAt": "2025-08-13"
+    },
+    {
+      "id": "amrBdrdmiOo",
+      "title": "Eyes On You by Kings of Leon Guitar Cover",
+      "publishedAt": "2025-04-27"
+    },
+    {
+      "id": "nVgO-d2DcxA",
+      "title": "I Always Knew by The Vaccines Guitar Cover",
+      "publishedAt": "2025-01-20"
+    },
+    {
+      "id": "yoV_Y3MRRm8",
+      "title": "Nowhere To Run by Kings of Leon Guitar Cover",
+      "publishedAt": "2024-06-08"
+    },
+    {
+      "id": "EovCaiBFmD4",
+      "title": "Reverend by Kings of Leon Guitar Cover",
+      "publishedAt": "2023-06-10"
+    },
+    {
+      "id": "WoYvv0U3u-o",
+      "title": "Automatic Stop by The Strokes Guitar Cover",
+      "publishedAt": "2022-11-12"
+    },
+    {
+      "id": "k5jC3dvJMp0",
+      "title": "Well Acquainted by Dick Stusso Guitar Cover",
+      "publishedAt": "2022-05-29"
+    },
+    {
+      "id": "i3A1MqcvqBY",
+      "title": "Don't Wanna Fight by Alabama Shakes Guitar Cover",
+      "publishedAt": "2022-05-07"
+    },
+    {
+      "id": "YtP6u1ZAR0o",
+      "title": "Make It To Midnight by Houndmouth Guitar Cover",
+      "publishedAt": "2022-04-23"
+    },
+    {
+      "id": "RfVCLLUfIfg",
+      "title": "Someone Forever by Bahamas Guitar Cover",
+      "publishedAt": "2022-04-01"
+    },
+    {
+      "id": "kdMKIai2-t0",
+      "title": "The Vampyre of Time and Memory by Queens of the Stone Age Guitar Cover",
+      "publishedAt": "2022-03-19"
+    },
+    {
+      "id": "MTtlokbyhQs",
+      "title": "Cold Fame by Band of Skulls Guitar Cover",
+      "publishedAt": "2022-02-25"
+    },
+    {
+      "id": "zSgJbEjPto8",
+      "title": "Inside Out by Spoon Guitar Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "L4M3Kj-UoVg",
+      "title": "Bird on the Wire by Leonard Cohen Covered by Father John Misty Guitar Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "MiNoUY3BZJo",
+      "title": "Running Wide Open by Coma Cinema Guitar Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "Azd9xV-UjQM",
+      "title": "Motel 6 by River Whyless Guitar Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "2f_sUTkzQzs",
+      "title": "While You Stand by Michael Nau Ukulele Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "vfzH-jL9DXM",
+      "title": "Real Love Baby by Father John Misty Ukulele Cover",
+      "publishedAt": "2022-02-12"
+    },
+    {
+      "id": "uUb4nEAgRC8",
+      "title": "What A Tease by Nico Yaryan Guitar Cover",
+      "publishedAt": "2022-01-29"
+    },
+    {
+      "id": "1NlN7fFFf7M",
+      "title": "Isn't it a Lovely Day by Vilray Guitar Cover",
+      "publishedAt": "2021-12-23"
+    },
+    {
+      "id": "bPKy7UHYyko",
+      "title": "Space And Time by S.G. Goodman Guitar Cover",
+      "publishedAt": "2021-12-11"
+    },
+    {
+      "id": "XlaDvvIxnCg",
+      "title": "Do Friends Fall in Love? by Rachael & Vilray Guitar Cover",
+      "publishedAt": "2021-11-20"
+    },
+    {
+      "id": "1nAE6KOZIR0",
+      "title": "Show Me Naomi by Bahamas Guitar Cover",
+      "publishedAt": "2021-11-05"
+    },
+    {
+      "id": "nhw5JQgnnY0",
+      "title": "Needle by Born Ruffians Guitar Cover",
+      "publishedAt": "2021-10-10"
+    },
+    {
+      "id": "iDKJic8qwyo",
+      "title": "It Was You by Parker Millsap Guitar Cover",
+      "publishedAt": "2021-09-22"
+    },
+    {
+      "id": "isTKYuGorAw",
+      "title": "On The Road by Houndmouth Guitar Cover",
+      "publishedAt": "2021-08-29"
+    },
+    {
+      "id": "RDiSVvi-kJ8",
+      "title": "I Like The Way You Walk by The Donkeys Guitar Cover",
+      "publishedAt": "2021-08-27"
+    },
+    {
+      "id": "wpjG6raZjmQ",
+      "title": "Give Up by The Pack a.d. Guitar Cover",
+      "publishedAt": "2021-08-24"
+    },
+    {
+      "id": "6yDuQ3utdEA",
+      "title": "Saw a Light by Bonny Doon Guitar Cover",
+      "publishedAt": "2021-08-11"
+    },
+    {
+      "id": "QBA7uwHyspI",
+      "title": "Hey by Pixies Guitar Cover",
+      "publishedAt": "2021-08-09"
+    },
+    {
+      "id": "Rd6sYNbdZdc",
+      "title": "Hockey Teeth by Bahamas Guitar Cover",
+      "publishedAt": "2021-08-07"
+    },
+    {
+      "id": "yPHm-cJNlFQ",
+      "title": "Call On Me by Caleb Hawley Guitar Cover",
+      "publishedAt": "2021-08-03"
+    },
+    {
+      "id": "LP2Fbe_dmKE",
+      "title": "Already Yours by Bahamas Guitar Cover",
+      "publishedAt": "2021-07-30"
+    },
+    {
+      "id": "vvaiEov8Y-o",
+      "title": "Welcome to Hard Times by Charley Crockett Guitar Cover",
+      "publishedAt": "2021-07-28"
+    },
+    {
+      "id": "fJMWmvtHLO0",
+      "title": "Monkey 23 by The Kills Guitar Cover",
+      "publishedAt": "2021-07-09"
+    },
+    {
+      "id": "0cO5GeURSUk",
+      "title": "Test Pattern by The Thermals Guitar Cover",
+      "publishedAt": "2021-07-09"
+    },
+    {
+      "id": "zITR45MjZ88",
+      "title": "Gimme All Your Love by Alabama Shakes Guitar Cover",
+      "publishedAt": "2021-06-05"
+    },
+    {
+      "id": "N5DDsUAF0Og",
+      "title": "Sunshine Blues by Bahamas Guitar Cover",
+      "publishedAt": "2021-05-31"
+    },
+    {
+      "id": "YVH6EqEHxcA",
+      "title": "Cool God by Jack Symes Guitar Cover",
+      "publishedAt": "2021-05-29"
+    },
+    {
+      "id": "JWDgpPl3s-E",
+      "title": "My Eyes by The Lumineers Guitar Cover",
+      "publishedAt": "2021-05-21"
+    },
+    {
+      "id": "B0vLbBhvSmo",
+      "title": "Waves by Bahamas Guitar Cover",
+      "publishedAt": "2021-05-08"
+    },
+    {
+      "id": "E69tVX9SUt0",
+      "title": "Crying Lightning by The Arctic Monkeys Guitar Cover",
+      "publishedAt": "2021-04-20"
+    },
+    {
+      "id": "XoF_kTUIOp0",
+      "title": "Song on the Beach by Arcade Fire & Owen Pallett Guitar Cover",
+      "publishedAt": "2021-03-31"
+    },
+    {
+      "id": "BmwYv_ivy3I",
+      "title": "Deep Blue Sea by Grizzly Bear Guitar Cover",
+      "publishedAt": "2021-03-31"
+    },
+    {
+      "id": "lPgcE_ryQfw",
+      "title": "I Love You by The Bees Guitar Cover",
+      "publishedAt": "2021-03-31"
+    },
+    {
+      "id": "2LI-sdqI-Hw",
+      "title": "Doing It To Death by The Kills Guitar Cover",
+      "publishedAt": "2021-03-31"
+    },
+    {
+      "id": "yOF6ljnFGuA",
+      "title": "Powerful Stuff by Sean Hayes Guitar Cover",
+      "publishedAt": "2021-03-31"
+    },
+    {
+      "id": "Fk0tcJ3lMvY",
+      "title": "Come On Come On Come On by Eli Smart Guitar Cover",
+      "publishedAt": "2021-03-03"
+    },
+    {
+      "id": "qaVUD7LOz40",
+      "title": "City By The Sea by Chris Kasper Guitar Cover",
+      "publishedAt": "2021-02-20"
+    },
+    {
+      "id": "_a3VM8v-zuE",
+      "title": "Bitter Memories by Bahamas Guitar Cover",
+      "publishedAt": "2021-02-15"
+    },
+    {
+      "id": "G9XgywBUKVY",
+      "title": "Caught Me Thinking by Bahamas Guitar Cover",
+      "publishedAt": "2021-02-14"
+    },
+    {
+      "id": "R1F_626BU-Y",
+      "title": "For Good Reason by Bahamas Guitar Cover",
+      "publishedAt": "2021-02-11"
+    },
+    {
+      "id": "3eU4nkG_AyQ",
+      "title": "The Daily Mail by Radiohead Covered By Caleb Hawley Guitar Cover",
+      "publishedAt": "2021-01-31"
+    },
+    {
+      "id": "jepD0nuuosM",
+      "title": "Come In The Water by The Barr Brothers Guitar Cover",
+      "publishedAt": "2021-01-31"
+    },
+    {
+      "id": "Ax1NkpSAI-w",
+      "title": "Jamuary 18th",
+      "publishedAt": "2021-01-31"
+    },
+    {
+      "id": "_kas4-dcoHg",
+      "title": "Lonely Side Of Her by Marlon Williams Guitar Cover",
+      "publishedAt": "2021-01-31"
+    },
+    {
+      "id": "ZcwG-b5kpGg",
+      "title": "I Got You Babe Acoustic by Bahamas Guitar Cover",
+      "publishedAt": "2021-01-09"
+    },
+    {
+      "id": "f9g4U-nLUWg",
+      "title": "If You See Me by The Shivas Guitar Cover",
+      "publishedAt": "2021-01-09"
+    },
+    {
+      "id": "KjYreH6Vveo",
+      "title": "Jamuary 6th",
+      "publishedAt": "2021-01-09"
+    },
+    {
+      "id": "pvmSEF8muBM",
+      "title": "Jamuary 3rd",
+      "publishedAt": "2021-01-09"
+    },
+    {
+      "id": "LMLhxU6k4IA",
+      "title": "Jamuary 2nd",
+      "publishedAt": "2021-01-09"
+    },
+    {
+      "id": "np25wz22Ud0",
+      "title": "What Ever Happened? by The Strokes Guitar Cover",
+      "publishedAt": "2020-12-20"
+    },
+    {
+      "id": "Uzgkmh7sJ3M",
+      "title": "June by Briston Maroney Guitar Cover",
+      "publishedAt": "2020-12-18"
+    },
+    {
+      "id": "WGA3VfiMqWc",
+      "title": "11/4/2020",
+      "publishedAt": "2020-11-25"
+    },
+    {
+      "id": "wlA8sIiY8QU",
+      "title": "Jazz",
+      "publishedAt": "2020-11-25"
+    },
+    {
+      "id": "Zrrlyea7o0w",
+      "title": "Don\u2019t Yah Feel Better? by The Velveteins Guitar Cover",
+      "publishedAt": "2020-11-25"
+    },
+    {
+      "id": "dPFePWXe_ZE",
+      "title": "The Wind Cries Mary by Jimi Hendrix Guitar Cover",
+      "publishedAt": "2020-11-25"
+    },
+    {
+      "id": "b9uPmEVk_vU",
+      "title": "What's On Your Mind by Greyhounds Guitar Cover",
+      "publishedAt": "2020-11-08"
+    },
+    {
+      "id": "f2WhiK7qbx4",
+      "title": "Far Behind by Eddie Vedder Guitar Cover",
+      "publishedAt": "2020-11-08"
+    },
+    {
+      "id": "G0LGo0BNKWk",
+      "title": "Not Cool Anymore by Bahamas Guitar Cover",
+      "publishedAt": "2020-10-17"
+    },
+    {
+      "id": "Kw3Dymeuk_w",
+      "title": "Bad Feeling by Muzz Guitar Cover",
+      "publishedAt": "2020-10-17"
+    },
+    {
+      "id": "l2koam7Cd0E",
+      "title": "Trick To Happy by Bahamas Guitar Cover",
+      "publishedAt": "2020-10-17"
+    },
+    {
+      "id": "BIvOwAkp3PU",
+      "title": "Half Your Love by Bahamas Guitar Cover",
+      "publishedAt": "2020-10-14"
+    },
+    {
+      "id": "w_1wW37Rt7I",
+      "title": "For Drunken Poet by Octave Lissner Guitar Cover",
+      "publishedAt": "2020-10-10"
+    },
+    {
+      "id": "TXcTCBRqRME",
+      "title": "What's Worse by Bahamas Guitar Cover",
+      "publishedAt": "2020-10-10"
+    },
+    {
+      "id": "gip9FkzpSpw",
+      "title": "Confetti by 1,2,3 Guitar Cover",
+      "publishedAt": "2020-10-10"
+    },
+    {
+      "id": "yk2xIfyIFfA",
+      "title": "Darlin' by Houndmouth Guitar Cover",
+      "publishedAt": "2020-10-03"
+    },
+    {
+      "id": "4vHNz9T3Y7g",
+      "title": "Anything But The Truth by Jack Johnson Guitar Cover",
+      "publishedAt": "2020-09-30"
+    },
+    {
+      "id": "1XlWgmpzle4",
+      "title": "Apartment by Young The Giant Guitar Cover",
+      "publishedAt": "2020-09-30"
+    },
+    {
+      "id": "KNmIqF1Oqz4",
+      "title": "24 Hours",
+      "publishedAt": "2020-09-30"
+    },
+    {
+      "id": "j1KFzdViNjg",
+      "title": "Morning Light by Wilderado Guitar Cover",
+      "publishedAt": "2020-09-30"
+    },
+    {
+      "id": "jkSgOsfKvAw",
+      "title": "Ain't No Sunshine by Bill Withers Jam",
+      "publishedAt": "2020-09-30"
+    },
+    {
+      "id": "kEunXsNhT3Y",
+      "title": "Souls A'Fire by Matt Corby Guitar Cover",
+      "publishedAt": "2020-09-05"
+    },
+    {
+      "id": "LaltB5vwZhg",
+      "title": "Never Again by Bahamas Guitar Cover",
+      "publishedAt": "2020-09-05"
+    },
+    {
+      "id": "9yqS4JMsQYY",
+      "title": "Happy Deathday by Ron Gallo Guitar Cover",
+      "publishedAt": "2020-09-04"
+    },
+    {
+      "id": "jhcQdQ4Ic7E",
+      "title": "Southern Drawl by Bahamas Guitar Cover",
+      "publishedAt": "2020-09-03"
+    },
+    {
+      "id": "J4hg1lQZV3s",
+      "title": "Chicken Sausage Pasta Bolognese",
+      "publishedAt": "2020-08-27"
+    },
+    {
+      "id": "u7IZCvSpwNA",
+      "title": "Be My Witness by Bahamas Guitar Cover",
+      "publishedAt": "2020-08-26"
+    },
+    {
+      "id": "75OhIE9Mj8g",
+      "title": "Thank You covered by Chris Cornell Guitar Cover",
+      "publishedAt": "2020-08-23"
+    },
+    {
+      "id": "pjNLAFdsx0Y",
+      "title": "Nobody Wants To Be You by Dan Reeder Guitar Cover",
+      "publishedAt": "2020-08-23"
+    },
+    {
+      "id": "BkdlhQNj8yQ",
+      "title": "Creeps by Mini Mansions Guitar Cover",
+      "publishedAt": "2020-08-23"
+    },
+    {
+      "id": "OBdwq4VHpu0",
+      "title": "Lo/Hi by The Black Keys Guitar Cover",
+      "publishedAt": "2020-07-29"
+    },
+    {
+      "id": "ZdOG1wDhC8g",
+      "title": "Requiem by M. Ward Guitar Cover",
+      "publishedAt": "2020-07-29"
+    },
+    {
+      "id": "tYysPMwXtQ8",
+      "title": "Chinese Translation by M. Ward Guitar Cover",
+      "publishedAt": "2020-07-25"
+    },
+    {
+      "id": "SrehqdIu8Ek",
+      "title": "Set to Attack by Albert Hammond Jr. Guitar Cover",
+      "publishedAt": "2020-07-20"
+    },
+    {
+      "id": "4DdoInWPemM",
+      "title": "I Got You Babe by Bahamas Guitar Cover",
+      "publishedAt": "2020-07-19"
+    },
+    {
+      "id": "lecoM23wdyg",
+      "title": "Sink Into The Floor by Feng Suave Guitar Cover",
+      "publishedAt": "2020-07-19"
+    },
+    {
+      "id": "EQB87kQBWS4",
+      "title": "Sunsets For Somebody Else by Jack Johnson Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "o2xlW9gjnog",
+      "title": "Any Place by Bahamas Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "MiY3yjB5oLk",
+      "title": "The Healing by Gary Clark Jr. Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "OTj7cqaOwDM",
+      "title": "I Fought Piranhas by The White Stripes Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "Q26iHwNyCWM",
+      "title": "In The Evening by Gary Clark Jr. Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "ehz0UnZCnPk",
+      "title": "Single Star by Spaceface & Labrys Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "YIDNh2pdvcg",
+      "title": "Trust by The Shivers Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "6AKl1BzrymA",
+      "title": "Beautiful Strangers by Kevin Morby Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "pCyRLDnwRSI",
+      "title": "You Don't Understand Me by The Raconteurs Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "DT1cKV_JZQM",
+      "title": "Sobering Love by Bahamas Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "FXZnTZaPf10",
+      "title": "Taken For A Fool by The Strokes Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "HFwKVc9YQfY",
+      "title": "Selfless by The Strokes Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "oy5iDYwl_bg",
+      "title": "Yellow Eyes by Rayland Baxter Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "P7n_Cd5t4f4",
+      "title": "Excuses by Shakey Graves Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "U4czUXeJRiA",
+      "title": "Do I Wanna Know by Arctic Monkeys Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "vyJBragi-KM",
+      "title": "Lost In The Light by Bahamas Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "DZabPD4cDEk",
+      "title": "Ode To The Mets by The Strokes Guitar Cover",
+      "publishedAt": "2020-07-18"
+    },
+    {
+      "id": "XsWY-YNjNak",
+      "title": "Sleepy Lagoon by Carl Broemel Guitar Cover",
+      "publishedAt": "2020-07-18"
+    }
+  ]
+}
