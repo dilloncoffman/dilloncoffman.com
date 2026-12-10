@@ -12,7 +12,7 @@ export default async function Home() {
         src="/images/dillon-memeoji.png"
         width={200}
         height={200}
-        alt="Dillon Coffman"
+        alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
         className="mx-auto rounded-full"
         priority
       />
