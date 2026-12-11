@@ -10,7 +10,18 @@ Runtime environment variables for the new project:
 | `SPOTIFY_CLIENT_SECRET` | For now-playing only | Spotify Web API client secret |
 | `SPOTIFY_REFRESH_TOKEN` | For now-playing only | Refresh token for Dillon's Spotify account |
 
-The home page hides the listening block when those are missing, when Spotify returns 204 (nothing playing), or when the API errors. `NOTION_KEY`, `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_PLAYLIST_ID`, and `BASE_URL` are not used by the running site. Do not add them to Vercel.
+The home page hides the listening block when those are missing, when Spotify returns 204 (nothing playing), or when the API errors. `NOTION_KEY` and `BASE_URL` are not used. Do not add them to Vercel.
+
+Also add these on the Vercel project `dilloncoffman-com`, for **Production** and **Preview**. They are read only while the site is building, to refresh the music list:
+
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `YOUTUBE_API_KEY` | For a fresh music list | YouTube Data API key |
+| `YOUTUBE_CHANNEL_PLAYLIST_ID` | For a fresh music list | Playlist id of the uploads (or covers) playlist |
+
+`npm run build` runs that refresh before `next build`. Thumbnails that are already in `public/music` are skipped. New videos appear after the next deployment. If either variable is missing, or YouTube fails, the build keeps the committed `data/music.json` and `public/music` files and still succeeds.
+
+To publish a new video without a git commit, create a Deploy Hook on the Vercel project (Settings → Git → Deploy Hooks) and POST that URL. The hook starts a build, and the prebuild step pulls the current playlist.
 
 ## 1. Create the project
 
@@ -26,9 +37,9 @@ The home page hides the listening block when those are missing, when Spotify ret
 
 ## 2. Environment variables
 
-Project → Settings → Environment Variables. Add the three Spotify variables for **Production**. Add them to Preview as well if preview deployments should show now playing.
+Project → Settings → Environment Variables on `dilloncoffman-com`. Add the three Spotify variables and `YOUTUBE_API_KEY` plus `YOUTUBE_CHANNEL_PLAYLIST_ID` for **Production** and **Preview**.
 
-Copy the values from `notion-dilloncoffman-com-a9cw` (Settings → Environment Variables). They are already the credentials this site expects. Do not copy `NOTION_KEY`, `NOTION_TOKEN`, `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_PLAYLIST_ID`, or `BASE_URL`.
+Copy the Spotify values from `notion-dilloncoffman-com-a9cw` (Settings → Environment Variables). Do not copy `NOTION_KEY`, `NOTION_TOKEN`, or `BASE_URL`. Use the YouTube key and playlist id that should refresh the music list on each build.
 
 Redeploy after saving the variables so the production build can see them. Now playing is fetched with a 10 minute revalidation, so a missing variable at build time just leaves the block off until the next deploy that has the variables.
 
@@ -66,5 +77,5 @@ After DNS is attached:
 
 1. Confirm the new domain is serving this repo for a bit, then delete project `notion-dilloncoffman-com-a9cw` (Settings → Advanced → Delete Project), or pause it first if you want a short rollback window. Deleting the project removes its deployments. The GitHub repo `notion.dilloncoffman.com` can stay archived; this site no longer deploys from it.
 2. Revoke the Notion integration used by that project: [notion.so/my-integrations](https://www.notion.so/my-integrations) → the integration → Delete. The new site does not use it. Keep a new integration only if you still want to run `npm run export:notion` later, and do not put that token on Vercel.
-3. Revoke the YouTube Data API key in Google Cloud Console (APIs & Services → Credentials → the key → Delete). The music page uses the committed snapshot. Create a new key later only if you run `npm run music:refresh` from your machine.
+3. Keep a YouTube Data API key for builds. Put it in `YOUTUBE_API_KEY` on Vercel with `YOUTUBE_CHANNEL_PLAYLIST_ID`. Revoke any key that is not the one stored there.
 4. Leave the Spotify app and refresh token in place. The home page still uses them.

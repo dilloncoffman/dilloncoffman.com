@@ -39,9 +39,11 @@ Links use `/blog/{slug}` (for example `/blog/New-Ground`). Requests to the old s
 
 ## Music
 
-`data/music.json` is a snapshot of the YouTube playlist, and `public/music/{videoId}.jpg` are the thumbnails. The page does not call YouTube and does not run those images through `/_next/image`.
+The music page is static. It reads `data/music.json` and serves `public/music/{videoId}.jpg` as plain files, with no `/_next/image` optimization and no YouTube request while the site is running.
 
-Refresh the snapshot later (this is not required for the first deploy; the files are already committed):
+`npm run build` runs a prebuild step first. When `YOUTUBE_API_KEY` and `YOUTUBE_CHANNEL_PLAYLIST_ID` are set, that step rewrites `data/music.json` from the playlist and downloads only thumbnails that are not already in `public/music`. A new video shows up on the next deploy. If either variable is missing, or YouTube or a thumbnail download fails, the build logs a warning and keeps the committed snapshot.
+
+To refresh the snapshot locally and commit it:
 
 ```bash
 YOUTUBE_API_KEY=... YOUTUBE_CHANNEL_PLAYLIST_ID=... npm run music:refresh
