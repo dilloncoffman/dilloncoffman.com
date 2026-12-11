@@ -1,99 +1,54 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's default starter
-</h1>
+# dilloncoffman.com
 
-Kick off your project with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Personal site for Dillon Coffman. Next.js App Router, Tailwind CSS, and markdown in the repo.
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+Pages: home (including Spotify now playing), about, blog, and music.
 
-## 🚀 Quick start
+## Develop
 
-1.  **Create a Gatsby site.**
+```bash
+npm install
+npm run dev
+```
 
-    Use the Gatsby CLI to create a new site, specifying the default starter.
+Open [http://localhost:3000](http://localhost:3000).
 
-    ```shell
-    # create a new Gatsby site using the default starter
-    gatsby new my-default-starter https://github.com/gatsbyjs/gatsby-starter-default
-    ```
+Copy `.env.example` to `.env.local` if you want the home-page now-playing block. The site builds and runs without those variables. See [DEPLOY.md](./DEPLOY.md) for production.
 
-1.  **Start developing.**
+```bash
+npm run build
+npm run lint
+npm run typecheck
+```
 
-    Navigate into your new site’s directory and start it up.
+## Blog
 
-    ```shell
-    cd my-default-starter/
-    gatsby develop
-    ```
+Posts are `content/blog/{slug}.md` with YAML frontmatter (`title`, `date`, `readingTime`, `cover`). Images and video for a post live in `public/blog/{slug}/`. Nothing calls the Notion API when the site runs.
 
-1.  **Open the source code and start editing!**
+The 21 posts in git were seeded from the markdown that was already in this repository. Those files are the same 21 titles as the live Notion blog. Covers and reading times were taken from the live site, and cover files were copied from `public/notion-media` in [notion.dilloncoffman.com](https://github.com/dilloncoffman/notion.dilloncoffman.com).
 
-    Your site is now running at `http://localhost:8000`!
+There is no `NOTION_KEY` in this environment, so Notion itself was not read. If a page in Notion has edits that are not in these files, run the export locally. It overwrites `content/blog/*.md` and downloads images into `public/blog/{slug}/`:
 
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
+```bash
+NOTION_KEY=secret_... npm run export:notion
+```
 
-    Open the `my-default-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+Create the integration at [notion.so/my-integrations](https://www.notion.so/my-integrations) and share the Blog database with it. Optional: `NOTION_DATABASE_ID` (defaults to the database the previous site used).
 
-## 🧐 What's inside?
+Links use `/blog/{slug}` (for example `/blog/New-Ground`). Requests to the old shape `/blog/p/{slug}` redirect there.
 
-A quick look at the top-level files and directories you'll see in a Gatsby project.
+## Music
 
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
+The music page is static. It reads `data/music.json` and serves `public/music/{videoId}.jpg` as plain files, with no `/_next/image` optimization and no YouTube request while the site is running.
 
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
+`npm run build` runs a prebuild step first. When `YOUTUBE_API_KEY` and `YOUTUBE_CHANNEL_PLAYLIST_ID` are set, that step rewrites `data/music.json` from the playlist and downloads only thumbnails that are not already in `public/music`. A new video shows up on the next deploy. If either variable is missing, or YouTube or a thumbnail download fails, the build logs a warning and keeps the committed snapshot.
 
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
+To refresh the snapshot locally and commit it:
 
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
+```bash
+YOUTUBE_API_KEY=... YOUTUBE_CHANNEL_PLAYLIST_ID=... npm run music:refresh
+```
 
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
+## Stack
 
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
-
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
-
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
-
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-12. **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-default)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/gatsbyjs/gatsby-starter-default)
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+Next.js 16.5.1, React 19.3.1, Tailwind CSS 4.3.5, and Node.js 26 (`engines` is `26.x`). TypeScript is 6.0.3, the newest release inside the range `eslint-config-next@16.5.1` accepts. App Router, server components for pages and layouts. The header is a client component because the mobile menu is interactive. Images are static files and are not passed through `/_next/image`. Blog markdown is rendered on the server with `gray-matter`, `react-markdown`, and `remark-gfm`. Deploys are Vercel only.
