@@ -4,22 +4,27 @@ The live site today is the Vercel project `notion-dilloncoffman-com-a9cw`, built
 
 Runtime environment variables for the new project:
 
-| Name | Required | Purpose |
-| --- | --- | --- |
-| `SPOTIFY_CLIENT_ID` | For now-playing only | Spotify Web API client id |
-| `SPOTIFY_CLIENT_SECRET` | For now-playing only | Spotify Web API client secret |
+| Name                    | Required             | Purpose                                    |
+| ----------------------- | -------------------- | ------------------------------------------ |
+| `SPOTIFY_CLIENT_ID`     | For now-playing only | Spotify Web API client id                  |
+| `SPOTIFY_CLIENT_SECRET` | For now-playing only | Spotify Web API client secret              |
 | `SPOTIFY_REFRESH_TOKEN` | For now-playing only | Refresh token for Dillon's Spotify account |
 
 The home page hides the listening block when those are missing, when Spotify returns 204 (nothing playing), or when the API errors. `NOTION_KEY` and `BASE_URL` are not used. Do not add them to Vercel.
 
 Also add these on the Vercel project `dilloncoffman-com`, for **Production** and **Preview**. They are read only while the site is building, to refresh the music list:
 
-| Name | Required | Purpose |
-| --- | --- | --- |
-| `YOUTUBE_API_KEY` | For a fresh music list | YouTube Data API key |
-| `YOUTUBE_CHANNEL_PLAYLIST_ID` | For a fresh music list | Playlist id of the uploads (or covers) playlist |
+| Name                          | Required               | Purpose                                                        |
+| ----------------------------- | ---------------------- | -------------------------------------------------------------- |
+| `YOUTUBE_API_KEY`             | For a fresh music list | YouTube Data API key                                           |
+| `YOUTUBE_CHANNEL_PLAYLIST_ID` | For a fresh music list | Playlist id of the uploads (or covers) playlist                |
+| `READWISE_TOKEN`              | For a fresh bookshelf  | Readwise access token. Highlights tagged `site` are published. |
+| `MYMIND_KEY_ID`               | For a fresh cabinet    | mymind access key id (`kid`)                                   |
+| `MYMIND_KEY_SECRET`           | For a fresh cabinet    | mymind access key secret. Items tagged `public-site` only.     |
 
-`npm run build` runs that refresh before `next build`. Thumbnails that are already in `public/music` are skipped. New videos appear after the next deployment. If either variable is missing, or YouTube fails, the build keeps the committed `data/music.json` and `public/music` files and still succeeds.
+`npm run build` runs that refresh before `next build`, and the same prebuild also refreshes the bookshelf and cabinet. Thumbnails that are already in `public/music` are skipped. New videos appear after the next deployment. If either YouTube variable is missing, or YouTube fails, the build keeps the committed `data/music.json` and `public/music` files and still succeeds. The same is true for `READWISE_TOKEN` and the mymind key: a missing token keeps the committed JSON and the build still succeeds.
+
+To serve the Dillon Does look, add `dillondoes.com` and `www.dillondoes.com` to this project. The hostname selects the look. `SITE_PREVIEW` is optional and is ignored when `VERCEL_ENV` is `production`.
 
 To publish a new video without a git commit, create a Deploy Hook on the Vercel project (Settings → Git → Deploy Hooks) and POST that URL. The hook starts a build, and the prebuild step pulls the current playlist.
 
@@ -37,7 +42,7 @@ To publish a new video without a git commit, create a Deploy Hook on the Vercel 
 
 ## 2. Environment variables
 
-Project → Settings → Environment Variables on `dilloncoffman-com`. Add the three Spotify variables and `YOUTUBE_API_KEY` plus `YOUTUBE_CHANNEL_PLAYLIST_ID` for **Production** and **Preview**.
+Project → Settings → Environment Variables on `dilloncoffman-com`. Add the three Spotify variables, `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_PLAYLIST_ID`, `READWISE_TOKEN`, `MYMIND_KEY_ID`, and `MYMIND_KEY_SECRET` for **Production** and **Preview**. The bookshelf and cabinet still build from the committed JSON when the Readwise and mymind values are absent.
 
 Copy the Spotify values from `notion-dilloncoffman-com-a9cw` (Settings → Environment Variables). Do not copy `NOTION_KEY`, `NOTION_TOKEN`, or `BASE_URL`. Use the YouTube key and playlist id that should refresh the music list on each build.
 

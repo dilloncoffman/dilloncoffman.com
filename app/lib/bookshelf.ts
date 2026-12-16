@@ -1,0 +1,73 @@
+import catalog from "@/data/bookshelf.json"
+import {
+  HIGHLIGHT_THEMES,
+  READWISE_SITE_TAG,
+  type HighlightThemeId,
+} from "./content-tags"
+
+export type ShelfBook = {
+  id: string
+  title: string
+  author: string
+  cover: string
+  highlightCount: number
+}
+
+export type ShelfHighlight = {
+  id: string
+  text: string
+  bookId: string
+  bookTitle: string
+  author: string
+  theme: HighlightThemeId
+}
+
+export type BookshelfCatalog = {
+  fallback: boolean
+  source: string
+  updatedAt: string
+  tag: string
+  books: ShelfBook[]
+  highlights: ShelfHighlight[]
+}
+
+const themeIds = new Set<string>(HIGHLIGHT_THEMES.map((theme) => theme.id))
+
+export function getBookshelf(): BookshelfCatalog {
+  const books = Array.isArray(catalog.books) ? catalog.books : []
+  const highlights = Array.isArray(catalog.highlights) ? catalog.highlights : []
+
+  return {
+    fallback: Boolean(catalog.fallback),
+    source: catalog.source,
+    updatedAt: catalog.updatedAt,
+    tag: catalog.tag || READWISE_SITE_TAG,
+    books: books.map((book) => ({
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      cover: book.cover,
+      highlightCount: book.highlightCount,
+    })),
+    highlights: highlights.flatMap((highlight) => {
+      if (!themeIds.has(highlight.theme)) return []
+      return [
+        {
+          id: highlight.id,
+          text: highlight.text,
+          bookId: highlight.bookId,
+          bookTitle: highlight.bookTitle,
+          author: highlight.author,
+          theme: highlight.theme as HighlightThemeId,
+        },
+      ]
+    }),
+  }
+}
+
+export function highlightsByTheme(highlights: ShelfHighlight[]) {
+  return HIGHLIGHT_THEMES.map((theme) => ({
+    ...theme,
+    highlights: highlights.filter((item) => item.theme === theme.id),
+  })).filter((group) => group.highlights.length > 0)
+}

@@ -11,40 +11,40 @@ export default function Blog() {
   const posts = getAllPosts()
 
   return (
-    <main className="mx-auto max-w-4xl px-4">
-      <h1 className="my-2 text-2xl font-bold md:my-4 md:text-4xl">
+    <main id="content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">
         Posts, check it:
       </h1>
-      <div className="my-2 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mb-8 md:grid-cols-3">
+      <div className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, index) => (
           <Link
             href={`/blog/${post.slug}`}
             key={post.slug}
-            className="transition-transform hover:scale-105"
+            className="badge badge-link defer-card overflow-hidden"
           >
-            <article className="mx-auto w-full overflow-hidden rounded-lg bg-white shadow-lg md:max-w-xs">
-              <div className="sm:aspect-video">
-                {post.cover && (
-                  <img
-                    alt={post.title}
-                    src={post.cover}
-                    width={800}
-                    height={450}
-                    loading={index < 3 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="h-full max-h-[173px] w-full object-cover md:max-w-lg"
-                  />
-                )}
-              </div>
-              <div className="p-2">
-                <h2 className="mb-2 truncate text-xl font-bold">{post.title}</h2>
-                <div className="flex w-full items-start justify-between text-xs font-bold text-dillon-slate md:flex-row md:items-center">
-                  <p className="uppercase">
+            <article>
+              {post.cover && (
+                <img
+                  alt=""
+                  src={post.cover}
+                  width={800}
+                  height={450}
+                  loading={index < 3 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="border-ink aspect-video w-full border-b-[3px] object-cover"
+                />
+              )}
+              <div className="p-4">
+                <h2 className="font-display text-2xl leading-tight font-semibold">
+                  {post.title}
+                </h2>
+                <div className="mt-3 flex items-start justify-between gap-3 text-xs font-bold tracking-wide uppercase">
+                  <p>
                     {getFormattedDateString(
                       post.date ? new Date(post.date) : null,
                     )}
                   </p>
-                  <p className="shrink-0 md:mt-0">{post.readingTime}</p>
+                  <p className="shrink-0">{post.readingTime}</p>
                 </div>
               </div>
             </article>

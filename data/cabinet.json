@@ -1,0 +1,50 @@
+{
+  "placeholder": true,
+  "source": "PLACEHOLDER FALLBACK. Not fetched from mymind. These drawn tiles stand in so the cabinet renders when MYMIND_KEY_ID and MYMIND_KEY_SECRET are unset. A build with those variables replaces this file with items tagged \"public-site\".",
+  "updatedAt": "2026-12-16",
+  "tag": "public-site",
+  "items": [
+    {
+      "id": "sun-badge",
+      "title": "Little sun",
+      "note": "A tiny golden sun for the wordmark. Warm, simple, and easy to spot.",
+      "image": "/cabinet/samples/sun.svg",
+      "url": ""
+    },
+    {
+      "id": "street-lamp",
+      "title": "Two lamps",
+      "note": "A night study: one light, then the other, then the name.",
+      "image": "/cabinet/samples/lamp.svg",
+      "url": ""
+    },
+    {
+      "id": "guitar",
+      "title": "On the guitar",
+      "note": "Covers and originals. The music page keeps the videos.",
+      "image": "/cabinet/samples/guitar.svg",
+      "url": ""
+    },
+    {
+      "id": "notebook",
+      "title": "Margin notes",
+      "note": "Underlines, dog-ears, and the lines worth keeping.",
+      "image": "/cabinet/samples/notebook.svg",
+      "url": ""
+    },
+    {
+      "id": "wallet",
+      "title": "Leather goods",
+      "note": "Wallets, straps, and the odd pencil case for friends.",
+      "image": "/cabinet/samples/wallet.svg",
+      "url": ""
+    },
+    {
+      "id": "cloud",
+      "title": "Golden hour",
+      "note": "A cloud that sits still while the day goes warm.",
+      "image": "/cabinet/samples/cloud.svg",
+      "url": ""
+    }
+  ]
+}

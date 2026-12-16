@@ -2,125 +2,197 @@
 
 import NextLink from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import SunMark from "../SunMark"
+import {
+  NAV_LINKS,
+  isNavActive,
+  otherSiteHref,
+  type SiteId,
+} from "../../lib/site"
 
-const links = [
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-  { href: "/music", label: "Music" },
-]
-
-export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+export default function Header({
+  site,
+  preview,
+}: {
+  site: SiteId
+  preview: boolean
+}) {
   const pathname = usePathname()
+  const [openPath, setOpenPath] = useState<string | null>(null)
+  const mobileMenuOpen = openPath === pathname
+  const otherHref = otherSiteHref(site, pathname, preview)
+  const otherLabel =
+    site === "coffman" ? "Visit Dillon Does" : "Visit Dillon Coffman"
+  const external = otherHref.startsWith("http")
 
-  const toggleMobileMenu = () => setMobileMenuOpen((prevState) => !prevState)
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPath(null)
+    }
+    document.addEventListener("keydown", onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.body.style.overflow = previous
+    }
+  }, [mobileMenuOpen])
 
   return (
-    <header className="bg-dillon-blue">
+    <header className="site-header">
       <nav
-        className="mx-auto flex max-w-5xl items-center justify-between px-2 py-4 md:p-6 lg:px-8"
+        className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3"
         aria-label="Global"
       >
-        <NextLink
-          href="/"
-          className="bg-linear-to-t from-[#B3DEFF] to-transparent text-center text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:#729BC7_1px_4px] sm:text-3xl md:text-4xl"
-        >
-          dillon coffman
-        </NextLink>
-        <div className="flex sm:hidden">
-          <button
-            type="button"
-            onClick={toggleMobileMenu}
-            className="-m-2.5 mx-2.5 mr-0 inline-flex items-center justify-center rounded-md bg-dillon-slate p-1 text-gray-700"
-          >
-            <span className="sr-only">Open main menu</span>
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.5"
-              stroke="white"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-              />
-            </svg>
-          </button>
+        <div className="min-w-0">
+          <NextLink href="/" className="inline-flex items-center gap-2">
+            {site === "does" ? (
+              <span className="font-display text-2xl font-black tracking-tight sm:text-3xl">
+                Dillon Does
+              </span>
+            ) : (
+              <span className="font-display inline-flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                <SunMark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
+                Dillon Coffman
+              </span>
+            )}
+          </NextLink>
+          <div className="mt-1 lg:hidden">
+            <VisitLink
+              href={otherHref}
+              external={external}
+              label={otherLabel}
+            />
+          </div>
         </div>
-        <div className="hidden text-xl text-white sm:flex sm:gap-x-6 lg:gap-x-12">
-          {links.map((link) => (
+        <div className="ml-auto hidden items-center gap-x-4 lg:flex xl:gap-x-6">
+          {NAV_LINKS.map((link) => (
             <NextLink
               key={link.href}
               href={link.href}
-              className={`font-semibold leading-6 ${
-                pathname === link.href ? "underline" : ""
+              aria-current={
+                isNavActive(pathname, link.href) ? "page" : undefined
+              }
+              className={`text-sm font-bold xl:text-base ${
+                isNavActive(pathname, link.href)
+                  ? "underline decoration-[3px] underline-offset-4"
+                  : ""
               }`}
             >
               {link.label}
             </NextLink>
           ))}
+          <VisitLink href={otherHref} external={external} label={otherLabel} />
         </div>
+        <button
+          type="button"
+          onClick={() => setOpenPath(mobileMenuOpen ? null : pathname)}
+          className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border-[3px] border-current lg:hidden"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
+        >
+          <span className="sr-only">
+            {mobileMenuOpen ? "Close menu" : "Open menu"}
+          </span>
+          {mobileMenuOpen ? (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+              <path
+                d="M6 6 L18 18 M18 6 L6 18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+              <path
+                d="M4 7 H20 M4 12 H20 M4 17 H20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
+        </button>
       </nav>
-      <div
-        className={`${
-          mobileMenuOpen ? "block" : "hidden"
-        } sm:hidden`}
-        role="dialog"
-        aria-modal="true"
-      >
-        <div className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-2 py-4 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+      {mobileMenuOpen && (
+        <div
+          id="mobile-menu"
+          className="bg-sand text-ink fixed inset-0 z-40 flex flex-col px-6 pt-6 pb-10 lg:hidden"
+        >
           <div className="flex items-center justify-between">
             <NextLink
-              onClick={toggleMobileMenu}
               href="/"
-              className="-m-1.5 bg-linear-to-t from-[#B3DEFF] to-transparent p-1.5 text-xl font-bold tracking-tight text-white drop-shadow-md [text-shadow:#729BC7_1px_4px] sm:text-3xl md:text-4xl"
+              className="font-display text-2xl font-semibold"
+              onClick={() => setOpenPath(null)}
             >
-              dillon coffman
+              {site === "does" ? "Dillon Does" : "Dillon Coffman"}
             </NextLink>
             <button
               type="button"
-              className="-m-2.5 mx-2.5 mr-0 rounded-md p-1 text-gray-700 hover:bg-dillon-slate hover:text-white"
-              onClick={toggleMobileMenu}
+              className="border-ink inline-flex h-11 w-11 items-center justify-center rounded-xl border-[3px]"
+              onClick={() => setOpenPath(null)}
             >
               <span className="sr-only">Close menu</span>
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="1.5"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
                 <path
+                  d="M6 6 L18 18 M18 6 L6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
                 />
               </svg>
             </button>
           </div>
-          <div className="mt-6 flow-root px-2">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-3 text-dillon-blue">
-                {links.map((link) => (
-                  <NextLink
-                    key={link.href}
-                    onClick={toggleMobileMenu}
-                    href={link.href}
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 hover:bg-gray-50"
-                  >
-                    {link.label}
-                  </NextLink>
-                ))}
-              </div>
-            </div>
+          <div className="mt-8 flex flex-col gap-2">
+            {NAV_LINKS.map((link) => (
+              <NextLink
+                key={link.href}
+                href={link.href}
+                aria-current={
+                  isNavActive(pathname, link.href) ? "page" : undefined
+                }
+                className="border-ink font-display rounded-2xl border-[3px] px-4 py-3 text-3xl font-semibold"
+                onClick={() => setOpenPath(null)}
+              >
+                {link.label}
+              </NextLink>
+            ))}
+          </div>
+          <div className="mt-6">
+            <VisitLink
+              href={otherHref}
+              external={external}
+              label={otherLabel}
+            />
           </div>
         </div>
-      </div>
+      )}
     </header>
+  )
+}
+
+function VisitLink({
+  href,
+  external,
+  label,
+}: {
+  href: string
+  external: boolean
+  label: string
+}) {
+  return (
+    <a
+      href={href}
+      className="visit-link text-sm"
+      {...(external ? { rel: "noreferrer noopener" } : {})}
+    >
+      {label} <span aria-hidden="true">→</span>
+    </a>
   )
 }

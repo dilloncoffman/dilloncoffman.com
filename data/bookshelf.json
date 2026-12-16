@@ -1,0 +1,108 @@
+{
+  "fallback": true,
+  "source": "SAMPLE FALLBACK. Not fetched from Readwise. These are short public-domain lines so the bookshelf renders when READWISE_TOKEN is unset. A build with the token replaces this file with highlights tagged \"site\".",
+  "updatedAt": "2026-12-16",
+  "tag": "site",
+  "books": [
+    {
+      "id": "meditations",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "cover": "/bookshelf/samples/meditations.svg",
+      "highlightCount": 1
+    },
+    {
+      "id": "shortness",
+      "title": "On the Shortness of Life",
+      "author": "Seneca",
+      "cover": "/bookshelf/samples/shortness.svg",
+      "highlightCount": 2
+    },
+    {
+      "id": "walden",
+      "title": "Walden",
+      "author": "Henry David Thoreau",
+      "cover": "/bookshelf/samples/walden.svg",
+      "highlightCount": 1
+    },
+    {
+      "id": "self-reliance",
+      "title": "Self-Reliance",
+      "author": "Ralph Waldo Emerson",
+      "cover": "/bookshelf/samples/self-reliance.svg",
+      "highlightCount": 1
+    },
+    {
+      "id": "elements",
+      "title": "The Elements of Style",
+      "author": "William Strunk Jr.",
+      "cover": "/bookshelf/samples/elements.svg",
+      "highlightCount": 1
+    },
+    {
+      "id": "tall-office",
+      "title": "The Tall Office Building Artistically Considered",
+      "author": "Louis H. Sullivan",
+      "cover": "/bookshelf/samples/tall-office.svg",
+      "highlightCount": 1
+    }
+  ],
+  "highlights": [
+    {
+      "id": "shortness-use",
+      "text": "Life is long enough, if you know how to use it.",
+      "bookId": "shortness",
+      "bookTitle": "On the Shortness of Life",
+      "author": "Seneca, trans. Aubrey Stewart (1889)",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "shortness-waste",
+      "text": "We do not receive a short life, but we make it a short one, and we are not poor in days, but wasteful of them.",
+      "bookId": "shortness",
+      "bookTitle": "On the Shortness of Life",
+      "author": "Seneca, trans. Aubrey Stewart (1889)",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "meditations-right",
+      "text": "If it is not right do not do it; if it is not true do not say it.",
+      "bookId": "meditations",
+      "bookTitle": "Meditations",
+      "author": "Marcus Aurelius, trans. George Long (1862)",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "walden-morning",
+      "text": "Every morning was a cheerful invitation to make my life of equal simplicity, and I may say innocence, with Nature herself.",
+      "bookId": "walden",
+      "bookTitle": "Walden",
+      "author": "Henry David Thoreau",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "elements-omit",
+      "text": "Omit needless words.",
+      "bookId": "elements",
+      "bookTitle": "The Elements of Style",
+      "author": "William Strunk Jr. (1918)",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "sullivan-form",
+      "text": "Form ever follows function.",
+      "bookId": "tall-office",
+      "bookTitle": "The Tall Office Building Artistically Considered",
+      "author": "Louis H. Sullivan (1896)",
+      "theme": "product-ux-software"
+    },
+    {
+      "id": "emerson-trust",
+      "text": "Trust thyself: every heart vibrates to that iron string.",
+      "bookId": "self-reliance",
+      "bookTitle": "Self-Reliance",
+      "author": "Ralph Waldo Emerson",
+      "theme": "creativity"
+    }
+  ]
+}

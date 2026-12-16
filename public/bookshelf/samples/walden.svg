@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img">
+  <rect width="200" height="300" fill="#96C3E5"/>
+  <rect x="10" y="10" width="180" height="280" rx="10" fill="#96C3E5" stroke="#332E26" stroke-width="6"/>
+  <rect x="22" y="28" width="156" height="14" rx="3" fill="#87E0FF" stroke="#332E26" stroke-width="4"/>
+  <rect x="22" y="250" width="156" height="18" rx="3" fill="#87E0FF" stroke="#332E26" stroke-width="4"/>
+  <text x="100" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#332E26">Walden</text>
+  <text x="100" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#332E26">Thoreau</text>
+</svg>

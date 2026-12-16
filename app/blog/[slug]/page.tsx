@@ -31,35 +31,33 @@ export default async function BlogPost({ params }: PageProps) {
   if (!post) notFound()
 
   return (
-    <main className="mx-auto max-w-4xl space-y-12 px-2 py-4 sm:px-6 sm:py-6">
-      <article className="prose mx-auto space-y-2 overflow-hidden rounded-xl bg-white drop-shadow-xl lg:prose-lg">
-        <div className="not-prose sm:hidden">
-          {post.cover && (
-            <img
-              src={post.cover}
-              alt={post.title}
-              width={800}
-              height={176}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-              className="mb-0 max-h-44 w-full object-cover"
-            />
-          )}
-        </div>
-        <div className="not-prose px-4">
-          <h1 className="my-4 text-2xl font-bold leading-6 sm:text-4xl md:tracking-tight">
+    <main id="content" className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <article className="badge overflow-hidden">
+        {post.cover && (
+          <img
+            src={post.cover}
+            alt=""
+            width={800}
+            height={450}
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="border-ink max-h-72 w-full border-b-[3px] object-cover"
+          />
+        )}
+        <div className="px-4 pt-5 sm:px-8">
+          <h1 className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-5xl">
             {post.title}
           </h1>
-          <div className="flex w-full items-start justify-between text-sm font-bold text-dillon-slate sm:text-base md:flex-row md:items-center">
-            <p className="uppercase">
+          <div className="mt-3 flex items-start justify-between gap-3 text-sm font-bold tracking-wide uppercase">
+            <p>
               {getFormattedDateString(post.date ? new Date(post.date) : null)}
             </p>
-            <p className="shrink-0 md:mt-0">{post.readingTime}</p>
+            <p className="shrink-0">{post.readingTime}</p>
           </div>
         </div>
-        <hr />
-        <div className="px-4 pb-6">
+        <hr className="border-ink mx-4 my-4 sm:mx-8" />
+        <div className="prose px-4 pb-8 sm:px-8">
           <PostBody markdown={post.content} />
         </div>
       </article>

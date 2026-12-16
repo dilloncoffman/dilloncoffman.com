@@ -2,57 +2,259 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-dillon-gray: #e2e8f0;
-  --color-dillon-blue: #305479;
-  --color-dillon-link-blue: #0d96ff;
-  --color-dillon-slate: #729bc7;
+  --font-sans: var(--font-karla), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-sky-light: #87e0ff;
+  --color-sand: #ead9a8;
+  --color-ink: #332e26;
+  --color-deep: #3e9cc4;
+  --color-sky: #96c3e5;
+  --color-gold: #ffdfa9;
+  --color-night: #14264a;
+  --color-lamp: #ffa23e;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #96c3e5;
+    color: #332e26;
+  }
+
+  ::selection {
+    background: #ffdfa9;
+    color: #332e26;
+  }
+
+  :focus-visible {
+    outline: 3px solid #332e26;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background-color: #e3ebf4;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* The rule directly under the title is a sibling of the prose body.
-   The typography plugin's 3em hr margin opened a gap that was not
-   there before. Rules inside the post keep the plugin spacing. */
+.site-header {
+  background: #ead9a8;
+  color: #332e26;
+  border-bottom: 3px solid #332e26;
+}
+
+html[data-site="does"] .site-header {
+  background: #14264a;
+  color: #ffdfa9;
+  border-bottom-color: #ffdfa9;
+}
+
+html[data-site="does"] .site-header :focus-visible {
+  outline-color: #ffdfa9;
+}
+
+.badge {
+  border: 3px solid #332e26;
+  background: #ead9a8;
+  color: #332e26;
+  border-radius: 1.15rem;
+  box-shadow: 4px 4px 0 #332e26;
+}
+
+@media (min-width: 640px) {
+  .badge {
+    box-shadow: 6px 6px 0 #332e26;
+  }
+}
+
+.badge-link {
+  display: block;
+  text-decoration: none;
+}
+
+.badge-link:hover {
+  background: #ffdfa9;
+}
+
+.defer-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+.visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 3px solid currentColor;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.visit-link:hover {
+  background: #ffdfa9;
+  color: #332e26;
+}
+
+/* Reserved for a later illustrated scene. Intentionally empty. */
+.future-scene-band {
+  min-height: 0;
+}
+
+.streetlight-hero {
+  background: #14264a;
+}
+
+.streetlight-hero .lamp-glow,
+.streetlight-hero .street-word {
+  opacity: 1;
+}
+
+.streetlight-hero[data-streetlight="play"] .lamp-glow-left {
+  opacity: 0;
+  animation: flicker-left 3.4s ease-in-out forwards;
+}
+
+.streetlight-hero[data-streetlight="play"] .lamp-glow-right {
+  opacity: 0;
+  animation: lamp-right 3.4s ease-in-out forwards;
+}
+
+.streetlight-hero[data-streetlight="play"] .street-word {
+  opacity: 0;
+  animation: street-words 3.4s ease-out forwards;
+}
+
+.street-word {
+  color: #ffdfa9;
+  text-shadow: 0 0 18px rgba(255, 162, 62, 0.85);
+}
+
+.streetlight-skip {
+  display: none;
+}
+
+.streetlight-hero[data-streetlight="play"] .streetlight-skip {
+  display: inline-flex;
+  animation: skip-window 3.5s linear forwards;
+}
+
+@keyframes flicker-left {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0.12;
+  }
+  22% {
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes lamp-right {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  48% {
+    opacity: 0.35;
+  }
+  56% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes street-words {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  80%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes skip-window {
+  0%,
+  86% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streetlight-hero .lamp-glow,
+  .streetlight-hero .street-word {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .streetlight-skip {
+    display: none !important;
+  }
+}
+
+.prose {
+  --tw-prose-body: #332e26;
+  --tw-prose-headings: #332e26;
+  --tw-prose-lead: #332e26;
+  --tw-prose-links: #332e26;
+  --tw-prose-bold: #332e26;
+  --tw-prose-counters: #332e26;
+  --tw-prose-bullets: #332e26;
+  --tw-prose-hr: #332e26;
+  --tw-prose-quotes: #332e26;
+  --tw-prose-quote-borders: #332e26;
+  --tw-prose-captions: #332e26;
+  --tw-prose-code: #332e26;
+  --tw-prose-pre-code: #ffdfa9;
+  --tw-prose-pre-bg: #14264a;
+  --tw-prose-th-borders: #332e26;
+  --tw-prose-td-borders: #332e26;
+}
+
 .prose > hr {
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
 
 .prose a {
-  color: #0d96ff;
-  text-decoration: none;
+  color: #332e26;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .prose a:hover {
-  text-decoration: none;
-  background-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0),
-    rgba(0, 0, 0, 0) 1px,
-    #b3deff 1px,
-    #b3deff 2px,
-    rgba(0, 0, 0, 0) 20px
-  );
+  background: #ffdfa9;
 }
 
 .prose img,
@@ -73,5 +275,5 @@ body {
 }
 
 .prose :where(p) {
-  line-height: 1.5rem;
+  line-height: 1.6;
 }
