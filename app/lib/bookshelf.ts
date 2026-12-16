@@ -36,6 +36,7 @@ const themeIds = new Set<string>(HIGHLIGHT_THEMES.map((theme) => theme.id))
 export function getBookshelf(): BookshelfCatalog {
   const books = Array.isArray(catalog.books) ? catalog.books : []
   const highlights = Array.isArray(catalog.highlights) ? catalog.highlights : []
+  const bookIds = new Set(books.map((book) => book.id))
 
   return {
     fallback: Boolean(catalog.fallback),
@@ -50,7 +51,7 @@ export function getBookshelf(): BookshelfCatalog {
       highlightCount: book.highlightCount,
     })),
     highlights: highlights.flatMap((highlight) => {
-      if (!themeIds.has(highlight.theme)) return []
+      if (!bookIds.has(highlight.bookId) || !themeIds.has(highlight.theme)) return []
       return [
         {
           id: highlight.id,
