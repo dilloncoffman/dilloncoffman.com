@@ -293,6 +293,56 @@ html[data-site="does"] .site-header :focus-visible {
   }
 }
 
+/* One-time letterpress on the personal homepage wordmark.
+   The resting rule is the finished name, so it stays readable
+   if the play class never arrives. */
+.letterpress-letter {
+  --press-shadow: 3px 3px 0 #332e26;
+  display: inline-block;
+  text-shadow: var(--press-shadow);
+}
+
+@media (min-width: 640px) {
+  .letterpress-letter {
+    --press-shadow: 4px 4px 0 #332e26;
+  }
+}
+
+.letterpress-play .letterpress-letter {
+  animation-name: letterpress-drop, letterpress-ink;
+  animation-duration: 0.26s, 0.01s;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.32, 1), steps(1, end);
+  animation-delay: var(--letter-delay, 0ms), calc(var(--letter-delay, 0ms) + 0.26s);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+}
+
+@keyframes letterpress-drop {
+  from {
+    transform: translate3d(0, -0.28em, 0) scale(1.12);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes letterpress-ink {
+  from {
+    text-shadow: 0 0 0 transparent;
+  }
+  to {
+    text-shadow: var(--press-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterpress-play .letterpress-letter {
+    animation: none;
+    transform: none;
+    text-shadow: var(--press-shadow);
+  }
+}
+
 .prose {
   --tw-prose-body: #332e26;
   --tw-prose-headings: #332e26;

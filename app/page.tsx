@@ -2,7 +2,6 @@ import { Suspense } from "react"
 import { SiSpotify } from "react-icons/si"
 import Link from "./components/Link"
 import CabinetStrip from "./components/home/CabinetStrip"
-import DaylightHero from "./components/home/DaylightHero"
 import ShelfStrip from "./components/home/ShelfStrip"
 import StreetlightHero from "./components/home/StreetlightHero"
 import { getRequestSite } from "./lib/request-site"
@@ -13,7 +12,7 @@ export default async function Home() {
 
   return (
     <main id="content">
-      {site === "does" ? <StreetlightHero /> : <DaylightHero />}
+      {site === "does" ? <StreetlightHero /> : null}
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12">
         <section className="flex flex-col items-center gap-4 text-center">
           <img

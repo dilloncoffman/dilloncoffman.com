@@ -2,15 +2,65 @@
 
 import NextLink from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react"
 import SunMark from "../SunMark"
 import { NAV_LINKS, isNavActive, type SiteId } from "../../lib/site"
+
+const WORDMARK = "Dillon Coffman"
+let letterpressPlayed = false
+
+const WORDMARK_GLYPHS = (() => {
+  let glyph = 0
+  return Array.from(WORDMARK).map((char) => {
+    if (char === " ") return { char, delay: 0 }
+    const delay = glyph * 34
+    glyph += 1
+    return { char, delay }
+  })
+})()
+
+function LetterpressName() {
+  const ref = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    if (letterpressPlayed) return
+    letterpressPlayed = true
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    ref.current?.classList.add("letterpress-play")
+  }, [])
+
+  return (
+    <span ref={ref} className="letterpress">
+      {WORDMARK_GLYPHS.map((glyph, index) =>
+        glyph.char === " " ? (
+          " "
+        ) : (
+          <span
+            key={index}
+            className="letterpress-letter"
+            style={
+              { "--letter-delay": `${glyph.delay}ms` } as CSSProperties
+            }
+          >
+            {glyph.char}
+          </span>
+        ),
+      )}
+    </span>
+  )
+}
 
 export default function Header({ site }: { site: SiteId }) {
   const pathname = usePathname()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const mobileMenuOpen = openPath === pathname
-  const nameInHero = site === "coffman" && pathname === "/"
+  const coffmanHome = site === "coffman" && pathname === "/"
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -33,22 +83,27 @@ export default function Header({ site }: { site: SiteId }) {
         aria-label="Global"
       >
         <div className="min-w-0">
-          <NextLink href="/" className="inline-flex items-center gap-2">
-            {site === "does" ? (
-              <span className="font-display text-2xl font-black tracking-tight sm:text-3xl">
-                Dillon Does
-              </span>
-            ) : (
-              <span className="font-display inline-flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          {coffmanHome ? (
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              <NextLink href="/" className="inline-flex items-center gap-2">
                 <SunMark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-                {nameInHero ? (
-                  <span className="sr-only">Home</span>
-                ) : (
-                  "Dillon Coffman"
-                )}
-              </span>
-            )}
-          </NextLink>
+                <LetterpressName />
+              </NextLink>
+            </h1>
+          ) : (
+            <NextLink href="/" className="inline-flex items-center gap-2">
+              {site === "does" ? (
+                <span className="font-display text-2xl font-black tracking-tight sm:text-3xl">
+                  Dillon Does
+                </span>
+              ) : (
+                <span className="font-display inline-flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <SunMark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
+                  {WORDMARK}
+                </span>
+              )}
+            </NextLink>
+          )}
         </div>
         <div className="ml-auto hidden items-center gap-x-4 lg:flex xl:gap-x-6">
           {NAV_LINKS.map((link) => (
@@ -112,11 +167,7 @@ export default function Header({ site }: { site: SiteId }) {
               className="font-display text-2xl font-semibold"
               onClick={() => setOpenPath(null)}
             >
-              {site === "does"
-                ? "Dillon Does"
-                : nameInHero
-                  ? "Home"
-                  : "Dillon Coffman"}
+              {site === "does" ? "Dillon Does" : WORDMARK}
             </NextLink>
             <button
               type="button"
