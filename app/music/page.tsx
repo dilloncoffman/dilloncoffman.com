@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import catalog from "@/data/music.json"
 import { YouTubeCard } from "./YouTubeCard"
 
@@ -14,6 +15,15 @@ export default function Music() {
       <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">
         Music
       </h1>
+      <p className="mt-3 max-w-2xl text-lg leading-relaxed">
+        <Link
+          href="/cabinet#gear"
+          className="font-bold underline decoration-2 underline-offset-4"
+        >
+          My gear
+        </Link>{" "}
+        is the rig behind these covers.
+      </p>
       {videos.length > 0 && (
         <>
           <p className="mt-3 text-lg font-bold sm:text-xl">

@@ -4,27 +4,13 @@ import NextLink from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import SunMark from "../SunMark"
-import {
-  NAV_LINKS,
-  isNavActive,
-  otherSiteHref,
-  type SiteId,
-} from "../../lib/site"
+import { NAV_LINKS, isNavActive, type SiteId } from "../../lib/site"
 
-export default function Header({
-  site,
-  preview,
-}: {
-  site: SiteId
-  preview: boolean
-}) {
+export default function Header({ site }: { site: SiteId }) {
   const pathname = usePathname()
   const [openPath, setOpenPath] = useState<string | null>(null)
   const mobileMenuOpen = openPath === pathname
-  const otherHref = otherSiteHref(site, pathname, preview)
-  const otherLabel =
-    site === "coffman" ? "Visit Dillon Does" : "Visit Dillon Coffman"
-  const external = otherHref.startsWith("http")
+  const nameInHero = site === "coffman" && pathname === "/"
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -55,17 +41,14 @@ export default function Header({
             ) : (
               <span className="font-display inline-flex items-center gap-2 text-2xl font-semibold tracking-tight sm:text-3xl">
                 <SunMark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-                Dillon Coffman
+                {nameInHero ? (
+                  <span className="sr-only">Home</span>
+                ) : (
+                  "Dillon Coffman"
+                )}
               </span>
             )}
           </NextLink>
-          <div className="mt-1 lg:hidden">
-            <VisitLink
-              href={otherHref}
-              external={external}
-              label={otherLabel}
-            />
-          </div>
         </div>
         <div className="ml-auto hidden items-center gap-x-4 lg:flex xl:gap-x-6">
           {NAV_LINKS.map((link) => (
@@ -84,7 +67,6 @@ export default function Header({
               {link.label}
             </NextLink>
           ))}
-          <VisitLink href={otherHref} external={external} label={otherLabel} />
         </div>
         <button
           type="button"
@@ -130,7 +112,11 @@ export default function Header({
               className="font-display text-2xl font-semibold"
               onClick={() => setOpenPath(null)}
             >
-              {site === "does" ? "Dillon Does" : "Dillon Coffman"}
+              {site === "does"
+                ? "Dillon Does"
+                : nameInHero
+                  ? "Home"
+                  : "Dillon Coffman"}
             </NextLink>
             <button
               type="button"
@@ -164,35 +150,8 @@ export default function Header({
               </NextLink>
             ))}
           </div>
-          <div className="mt-6">
-            <VisitLink
-              href={otherHref}
-              external={external}
-              label={otherLabel}
-            />
-          </div>
         </div>
       )}
     </header>
-  )
-}
-
-function VisitLink({
-  href,
-  external,
-  label,
-}: {
-  href: string
-  external: boolean
-  label: string
-}) {
-  return (
-    <a
-      href={href}
-      className="visit-link text-sm"
-      {...(external ? { rel: "noreferrer noopener" } : {})}
-    >
-      {label} <span aria-hidden="true">→</span>
-    </a>
   )
 }

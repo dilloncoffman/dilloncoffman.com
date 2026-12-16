@@ -1,5 +1,4 @@
 export const CANONICAL_ORIGIN = "https://www.dilloncoffman.com"
-export const DOES_ORIGIN = "https://www.dillondoes.com"
 
 export type SiteId = "coffman" | "does"
 
@@ -31,18 +30,6 @@ export function siteFromPreviewValue(
 ): SiteId | null {
   if (value === "does" || value === "coffman") return value
   return null
-}
-
-export function otherSiteHref(
-  site: SiteId,
-  pathname: string,
-  preview: boolean,
-): string {
-  const target: SiteId = site === "coffman" ? "does" : "coffman"
-  const path = pathname.startsWith("/") ? pathname : `/${pathname}`
-  if (preview) return `${path}?site=${target}`
-  const origin = target === "does" ? DOES_ORIGIN : CANONICAL_ORIGIN
-  return `${origin}${path}`
 }
 
 export function canonicalUrl(pathname: string): string {

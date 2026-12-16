@@ -135,7 +135,13 @@ export async function refreshCabinet(options: {
   }
 
   if (!kid || !secret) {
-    return finish("MYMIND_KEY_ID and MYMIND_KEY_SECRET are required.")
+    console.warn(
+      "mymind refresh skipped: MYMIND_KEY_ID and MYMIND_KEY_SECRET are required.",
+    )
+    console.warn(
+      "Leaving the committed data/cabinet.json and images untouched.",
+    )
+    return "skipped"
   }
 
   try {
@@ -159,8 +165,8 @@ export async function refreshCabinet(options: {
 
     const imageDir = path.join(root, ...IMAGE_DIR)
     fs.mkdirSync(imageDir, { recursive: true })
-    const written = new Set<string>()
-    const items = []
+    const overrides = loadOverrides(root)
+    const tagged = new Map<string, MymindObject>()
 
     for (const object of objects) {
       if (!object.id) continue
@@ -168,36 +174,52 @@ export async function refreshCabinet(options: {
         .map((tag) => tag.name?.trim().toLowerCase() ?? "")
         .filter(Boolean)
       if (!tags.includes(MYMIND_PUBLIC_TAG)) continue
-
-      const title = object.title?.trim() || "Untitled"
-      const note =
-        noteFrom(object.notes?.[0]?.content) || plainText(object.summary ?? "")
-      const url = object.source?.url || object.url || ""
-      const image = await downloadImage(
-        fetchImpl,
-        kid,
-        secret,
-        object.id,
-        imageDir,
-      )
-      if (image) written.add(path.basename(image))
-
-      items.push({
-        id: object.id,
-        title,
-        note: note.slice(0, 280),
-        image: image ?? "",
-        url,
-      })
+      tagged.set(object.id, object)
     }
 
-    for (const file of fs.readdirSync(imageDir)) {
-      if (!written.has(file)) fs.unlinkSync(path.join(imageDir, file))
+    const seen = new Set<string>()
+    const orderedIds = [
+      ...Object.keys(overrides).filter((id) => tagged.has(id)),
+      ...[...tagged.keys()].filter((id) => !(id in overrides)),
+    ]
+
+    const items = []
+    for (const id of orderedIds) {
+      if (seen.has(id)) continue
+      seen.add(id)
+      const object = tagged.get(id)
+      if (!object) continue
+      const override = overrides[id]
+      const ownNote =
+        noteFrom(object.notes?.[0]?.content) || plainText(object.summary ?? "")
+      const note = (override ? (override.note ?? "") : ownNote).slice(0, 280)
+      const rawUrl = override
+        ? (override.url ?? "")
+        : object.source?.url || object.url || ""
+      const image =
+        existingImage(imageDir, id) ??
+        (await downloadImage(fetchImpl, kid, secret, id, imageDir)) ??
+        ""
+
+      items.push({
+        id,
+        title: object.title?.trim() || "Untitled",
+        note,
+        image,
+        url: sourceLink(rawUrl),
+        ...(override?.group === "gear" || override?.group === "curiosities"
+          ? { group: override.group }
+          : {}),
+        ...(override?.category ? { category: override.category } : {}),
+        ...(typeof override?.order === "number"
+          ? { order: override.order }
+          : {}),
+      })
     }
 
     const catalog = {
       placeholder: false,
-      source: `Fetched from the mymind API. Items tagged "${MYMIND_PUBLIC_TAG}" only.`,
+      source: `Fetched from the mymind API. Items tagged "${MYMIND_PUBLIC_TAG}" only. Captions and links come from data/cabinet-overrides.json when present.`,
       updatedAt: new Date().toISOString(),
       tag: MYMIND_PUBLIC_TAG,
       items,
@@ -211,6 +233,56 @@ export async function refreshCabinet(options: {
     const message = error instanceof Error ? error.message : String(error)
     return finish(message)
   }
+}
+
+type CabinetOverride = {
+  note?: string
+  url?: string
+  group?: "gear" | "curiosities"
+  category?: string
+  order?: number
+}
+
+function loadOverrides(root: string): Record<string, CabinetOverride> {
+  const file = path.join(root, "data", "cabinet-overrides.json")
+  if (!fs.existsSync(file)) return {}
+  const body = JSON.parse(fs.readFileSync(file, "utf8")) as Record<
+    string,
+    CabinetOverride
+  >
+  return body && typeof body === "object" ? body : {}
+}
+
+function existingImage(dir: string, id: string): string | null {
+  for (const ext of ["webp", "jpg", "jpeg", "png", "gif", "svg"]) {
+    const filename = `${id}.${ext}`
+    if (fs.existsSync(path.join(dir, filename))) {
+      return `/cabinet/images/${filename}`
+    }
+  }
+  return null
+}
+
+function sourceLink(url: string): string {
+  const trimmed = url.trim()
+  if (!trimmed) return ""
+  let parsed: URL
+  try {
+    parsed = new URL(trimmed)
+  } catch {
+    return ""
+  }
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "")
+  const googleHost =
+    host === "google.com" ||
+    host.endsWith(".google.com") ||
+    host.startsWith("images.google.")
+  const imageSearch =
+    parsed.searchParams.get("tbm") === "isch" ||
+    parsed.pathname.includes("/imgres") ||
+    host.startsWith("images.google.")
+  if (googleHost && imageSearch) return ""
+  return trimmed
 }
 
 async function downloadImage(

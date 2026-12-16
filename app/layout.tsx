@@ -47,7 +47,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const { site, preview } = await getRequestSite()
+  const { site } = await getRequestSite()
 
   return (
     <html
@@ -62,7 +62,7 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <Header site={site} preview={preview} />
+        <Header site={site} />
         {children}
         <Footer />
         <Analytics />

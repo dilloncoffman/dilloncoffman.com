@@ -85,23 +85,6 @@ html[data-site="does"] .site-header :focus-visible {
   contain-intrinsic-size: auto 300px;
 }
 
-.visit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 3px solid currentColor;
-  border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  font-weight: 700;
-  line-height: 1.4;
-  text-decoration: none;
-}
-
-.visit-link:hover {
-  background: #ffdfa9;
-  color: #332e26;
-}
-
 /* Reserved for a later illustrated scene. Intentionally empty. */
 .future-scene-band {
   min-height: 0;

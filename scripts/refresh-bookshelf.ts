@@ -110,30 +110,53 @@ export async function refreshBookshelf(options: {
   }
 
   if (!token) {
-    return finish("READWISE_TOKEN is not set.")
+    console.warn("Readwise refresh skipped: READWISE_TOKEN is not set.")
+    console.warn(
+      "Leaving the committed data/bookshelf.json and covers untouched.",
+    )
+    return "skipped"
   }
 
   try {
+    const featured = loadFeaturedIds(root)
+    if (featured.length === 0) {
+      return finish("data/bookshelf-featured.json has no book ids.")
+    }
+    const featuredSet = new Set(featured)
+    const committed = loadCommittedBookshelf(root)
     const books = await fetchExport(fetchImpl, token)
+    const byId = new Map<string, ExportBook>()
+    for (const book of books) {
+      if (book.is_deleted || book.user_book_id == null) continue
+      byId.set(String(book.user_book_id), book)
+    }
+
     const coverDir = path.join(root, ...COVER_DIR)
     fs.mkdirSync(coverDir, { recursive: true })
 
     const shelfBooks = []
     const highlights = []
-    const written = new Set<string>()
 
-    for (const book of books) {
-      if (book.is_deleted || book.user_book_id == null) continue
-      const title = book.title?.trim()
-      if (!title) continue
-      const id = String(book.user_book_id)
-      const author = book.author?.trim() || "Unknown"
+    for (const id of featured) {
+      const book = byId.get(id)
+      const existing = committed.books.find((item) => item.id === id)
+      if (!book) {
+        if (existing) {
+          shelfBooks.push(existing)
+          highlights.push(
+            ...committed.highlights.filter((item) => item.bookId === id),
+          )
+        }
+        continue
+      }
+
+      const title = book.title?.trim() || existing?.title || "Untitled"
+      const author = book.author?.trim() || existing?.author || "Unknown"
       const liveHighlights = (book.highlights ?? []).filter(
         (highlight) => !highlight.is_deleted && highlight.text?.trim(),
       )
-
-      let cover = ""
-      if (book.cover_image_url) {
+      let cover = existingCover(coverDir, id) ?? existing?.cover ?? ""
+      if (!cover && book.cover_image_url) {
         try {
           cover =
             (await downloadCover(
@@ -142,7 +165,6 @@ export async function refreshBookshelf(options: {
               id,
               coverDir,
             )) ?? ""
-          if (cover) written.add(path.basename(cover))
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error)
           console.warn(`Cover download failed for ${id}: ${message}`)
@@ -162,7 +184,7 @@ export async function refreshBookshelf(options: {
         const tagged = names.some(
           (name) => name.toLowerCase() === READWISE_SITE_TAG,
         )
-        if (!tagged || highlight.id == null) continue
+        if (!tagged || highlight.id == null || !featuredSet.has(id)) continue
         const theme = themeFor(names)
         if (!theme) continue
         highlights.push({
@@ -176,13 +198,10 @@ export async function refreshBookshelf(options: {
       }
     }
 
-    for (const file of fs.readdirSync(coverDir)) {
-      if (!written.has(file)) fs.unlinkSync(path.join(coverDir, file))
-    }
-
     const catalog = {
       fallback: false,
-      source: "Fetched from the Readwise export API.",
+      source:
+        'Fetched from the Readwise export API. Only highlights tagged "site", and only the books in data/bookshelf-featured.json.',
       updatedAt: new Date().toISOString(),
       tag: READWISE_SITE_TAG,
       books: shelfBooks,
@@ -199,6 +218,65 @@ export async function refreshBookshelf(options: {
     const message = error instanceof Error ? error.message : String(error)
     return finish(message)
   }
+}
+
+function loadFeaturedIds(root: string): string[] {
+  const file = path.join(root, "data", "bookshelf-featured.json")
+  if (!fs.existsSync(file)) return []
+  const body = JSON.parse(fs.readFileSync(file, "utf8")) as { ids?: unknown[] }
+  return (body.ids ?? []).map((id) => String(id)).filter((id) => id.length > 0)
+}
+
+function loadCommittedBookshelf(root: string): {
+  books: {
+    id: string
+    title: string
+    author: string
+    cover: string
+    highlightCount: number
+  }[]
+  highlights: {
+    id: string
+    text: string
+    bookId: string
+    bookTitle: string
+    author: string
+    theme: HighlightThemeId
+  }[]
+} {
+  const file = path.join(root, "data", "bookshelf.json")
+  if (!fs.existsSync(file)) return { books: [], highlights: [] }
+  const body = JSON.parse(fs.readFileSync(file, "utf8")) as {
+    books?: {
+      id: string
+      title: string
+      author: string
+      cover: string
+      highlightCount: number
+    }[]
+    highlights?: {
+      id: string
+      text: string
+      bookId: string
+      bookTitle: string
+      author: string
+      theme: HighlightThemeId
+    }[]
+  }
+  return {
+    books: body.books ?? [],
+    highlights: body.highlights ?? [],
+  }
+}
+
+function existingCover(dir: string, id: string): string | null {
+  for (const ext of ["webp", "jpg", "jpeg", "png", "gif", "svg"]) {
+    const filename = `${id}.${ext}`
+    if (fs.existsSync(path.join(dir, filename))) {
+      return `/bookshelf/covers/${filename}`
+    }
+  }
+  return null
 }
 
 async function fetchExport(
