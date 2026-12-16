@@ -1,62 +1,87 @@
 export default function DaylightHero() {
   return (
-    <section className="border-ink bg-sky-light relative isolate min-h-[420px] overflow-hidden border-b-[3px] sm:min-h-[520px]">
+    <section className="daylight-hero border-ink bg-sky-light relative overflow-hidden border-b-[3px]">
       <svg
-        viewBox="0 0 1200 640"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full"
         aria-hidden="true"
       >
-        <defs>
-          <linearGradient id="day-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#87E0FF" />
-            <stop offset="100%" stopColor="#96C3E5" />
-          </linearGradient>
-        </defs>
-        <rect width="1200" height="640" fill="url(#day-sky)" />
-        <g fill="#FFDFA9" stroke="#332E26" strokeWidth="6">
-          <ellipse cx="250" cy="150" rx="108" ry="42" />
-          <ellipse cx="330" cy="132" rx="64" ry="36" />
-          <ellipse cx="180" cy="138" rx="52" ry="30" />
-          <ellipse cx="860" cy="190" rx="90" ry="36" />
-          <ellipse cx="940" cy="176" rx="48" ry="28" />
-        </g>
-        <g>
-          <circle
-            cx="620"
-            cy="168"
-            r="42"
-            fill="#FFDFA9"
-            stroke="#332E26"
-            strokeWidth="6"
-          />
-          <circle
-            cx="620"
-            cy="168"
-            r="16"
-            fill="#FFA23E"
-            stroke="#332E26"
-            strokeWidth="5"
-          />
-        </g>
-        <g fill="none" stroke="#332E26" strokeWidth="5" strokeLinecap="round">
-          <path d="M0 230 Q 300 268 600 228 T 1200 240" />
-          <path d="M0 278 Q 300 250 600 286 T 1200 270" />
-        </g>
-        <g stroke="#332E26" strokeWidth="7" strokeLinecap="round">
-          <path d="M400 214 V 390" />
-          <path d="M366 236 H 434" />
-          <path d="M376 268 H 424" />
-          <path d="M820 188 V 390" />
-          <path d="M786 210 H 854" />
-          <path d="M796 242 H 844" />
-        </g>
+        <path
+          d="M0 34 C 28 40, 62 30, 100 36"
+          fill="none"
+          stroke="#332E26"
+          strokeWidth="4"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M0 44 C 28 50, 62 40, 100 46"
+          fill="none"
+          stroke="#332E26"
+          strokeWidth="4"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
       </svg>
-      <div className="relative z-10 mx-auto flex min-h-[420px] max-w-6xl items-end px-4 pb-8 sm:min-h-[520px] sm:px-6 sm:pb-12">
-        <h1 className="font-display text-ink text-5xl leading-none font-semibold tracking-tight sm:text-7xl">
+      <Cloud className="top-[5%] left-[3%] w-[38%] max-w-56" />
+      <Cloud className="top-[4%] right-[4%] w-[30%] max-w-48" />
+      <svg
+        viewBox="0 0 64 64"
+        preserveAspectRatio="xMidYMid meet"
+        className="absolute top-[6%] left-[46%] h-auto w-12 sm:w-16 lg:w-20"
+        aria-hidden="true"
+      >
+        <circle
+          cx="32"
+          cy="32"
+          r="22"
+          fill="#FFDFA9"
+          stroke="#332E26"
+          strokeWidth="4"
+        />
+        <circle
+          cx="32"
+          cy="32"
+          r="9"
+          fill="#FFA23E"
+          stroke="#332E26"
+          strokeWidth="3"
+        />
+      </svg>
+      <Pole className="top-[22%] left-[20%] h-[32%]" />
+      <Pole className="top-[22%] left-[72%] h-[32%]" />
+      <div className="relative flex h-[26rem] items-end px-4 pb-8 sm:h-[30rem] sm:px-6 md:h-[32rem] lg:h-[34rem] xl:h-[36rem]">
+        <h1 className="font-display text-ink max-w-full text-5xl leading-none font-semibold tracking-tight sm:text-7xl">
           Dillon Coffman
         </h1>
       </div>
     </section>
+  )
+}
+
+function Cloud({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 220 90"
+      preserveAspectRatio="xMidYMid meet"
+      className={`pointer-events-none absolute h-auto ${className}`}
+      aria-hidden="true"
+    >
+      <g fill="#FFDFA9" stroke="#332E26" strokeWidth="6">
+        <ellipse cx="110" cy="52" rx="78" ry="28" />
+        <ellipse cx="68" cy="46" rx="40" ry="24" />
+        <ellipse cx="154" cy="42" rx="46" ry="26" />
+      </g>
+    </svg>
+  )
+}
+
+function Pole({ className }: { className: string }) {
+  return (
+    <div className={`bg-ink absolute w-[5px] ${className}`} aria-hidden="true">
+      <span className="bg-ink absolute top-[36%] -left-[15px] h-[5px] w-9" />
+      <span className="bg-ink absolute top-[68%] -left-[11px] h-[5px] w-7" />
+    </div>
   )
 }

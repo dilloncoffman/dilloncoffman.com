@@ -51,19 +51,17 @@ export default function About() {
         jam. Sorry about that.
       </p>
       <p className="text-lg leading-relaxed sm:text-xl">
-        In 2022 I took up leathercraft &amp; began creating all kinds of things
-        from wallets to watch straps for family &amp; friends. It wasn&apos;t
-        too far into the year when I decided to spin up{" "}
+        In 2022 I took up leathercraft and made wallets, watch straps, and
+        pencil cases for family and friends. I used to make leather goods by
+        hand, and for a while I shared that work as{" "}
         <Link href="https://www.instagram.com/dillonsleatherco/" noopener>
           Dillon&apos;s Leather Co.
-        </Link>{" "}
-        to share my work with others. Don&apos;t hesitate to reach out if
-        you&apos;re looking for a rad new wallet or pencil case 😎
+        </Link>
+        .
       </p>
       <p className="text-lg leading-relaxed sm:text-xl">
-        Outside of music and leathercraft, I find myself hacking on side
-        projects. In the past I&apos;ve helped a local nonprofit by building
-        them an{" "}
+        Outside of music, I find myself hacking on side projects. In the past
+        I&apos;ve helped a local nonprofit by building them an{" "}
         <Link href="https://walk-our-watershed.netlify.app/" noopener>
           event website
         </Link>{" "}
@@ -90,8 +88,8 @@ export default function About() {
         .
       </p>
       <p className="text-lg leading-relaxed sm:text-xl">
-        Want to say 👋? Want to talk tech, music, philosophy or do you need a
-        new wallet? Feel free to reach out any time by{" "}
+        Want to say 👋? Want to talk tech, music, or philosophy? Feel free to
+        reach out any time by{" "}
         <Link href="mailto:dillcoff@gmail.com">emailing me</Link>.
       </p>
     </main>

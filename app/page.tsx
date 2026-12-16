@@ -30,10 +30,8 @@ export default async function Home() {
             <Link href="https://github.com/dilloncoffman" noopener>
               Developer
             </Link>
-            , <Link href="/music">Musician</Link> &{" "}
-            <Link href="https://www.instagram.com/dillonsleatherco/" noopener>
-              Leatherworker
-            </Link>
+            {" & "}
+            <Link href="/music">Musician</Link>
           </p>
         </section>
         <section className="badge p-5 sm:p-7">
