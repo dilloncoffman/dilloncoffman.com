@@ -55,12 +55,9 @@ export default async function Home() {
           </p>
         </aside>
         <p className="text-base sm:text-xl">
-          I&apos;m currently working on my personal health and honing my
-          photography skills. This year I&apos;m looking forward to going to the
-          Smokey Mountains &amp; Shenandoah National Park. Stay tuned for new{" "}
-          <Link href="/blog">blog posts</Link> &amp; some{" "}
-          <Link href="/music">guitar covers</Link> sprinkled in. In the
-          meantime, you can read more <Link href="/about">about me</Link> 🙂
+          Newly married 💍, building side apps with AI agents, and reading more
+          than I scroll. More posts and videos coming soon. In the meantime, you
+          can read more <Link href="/about">about me</Link> 🙂
         </p>
       </section>
       {nowPlaying.isPlaying && (
