@@ -297,15 +297,11 @@ html[data-site="does"] .site-header :focus-visible {
    The resting rule is the finished name, so it stays readable
    if the play class never arrives. */
 .letterpress-letter {
-  --press-shadow: 3px 3px 0 #332e26;
+  /* Lamp, not ink: a same-color offset at this size reads as a second letter.
+     2px stays put at both header sizes so the stamp does not crowd the word. */
+  --press-shadow: 2px 2px 0 #ffa23e;
   display: inline-block;
   text-shadow: var(--press-shadow);
-}
-
-@media (min-width: 640px) {
-  .letterpress-letter {
-    --press-shadow: 4px 4px 0 #332e26;
-  }
 }
 
 .letterpress-play .letterpress-letter {
