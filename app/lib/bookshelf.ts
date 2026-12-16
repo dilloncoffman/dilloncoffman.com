@@ -66,6 +66,24 @@ export function getBookshelf(): BookshelfCatalog {
   }
 }
 
+/** Readwise highlight shown on the homepage. Matched by id, then by quote and book. */
+export const HOMEPAGE_HIGHLIGHT_ID = "1040291662"
+
+const HOMEPAGE_HIGHLIGHT_TEXT =
+  "Step 1: Wonder at something. Step 2: Invite others to wonder with you."
+
+const HOMEPAGE_HIGHLIGHT_BOOK = "Steal Like an Artist"
+
+export function homepageHighlight(highlights: ShelfHighlight[]) {
+  const byId = highlights.find((item) => item.id === HOMEPAGE_HIGHLIGHT_ID)
+  if (byId) return byId
+  return highlights.find(
+    (item) =>
+      item.text.trim() === HOMEPAGE_HIGHLIGHT_TEXT &&
+      item.bookTitle === HOMEPAGE_HIGHLIGHT_BOOK,
+  )
+}
+
 export function highlightsByTheme(highlights: ShelfHighlight[]) {
   return HIGHLIGHT_THEMES.map((theme) => ({
     ...theme,

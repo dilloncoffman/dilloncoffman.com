@@ -15,7 +15,7 @@ export default async function Home() {
     <main id="content">
       {site === "does" ? <StreetlightHero /> : <DaylightHero />}
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12">
-        <section className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <section className="flex flex-col items-center gap-4 text-center">
           <img
             src="/images/dillon-memeoji.png"
             width={200}

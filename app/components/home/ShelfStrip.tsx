@@ -1,10 +1,10 @@
 import Link from "next/link"
-import { getBookshelf } from "../../lib/bookshelf"
+import { getBookshelf, homepageHighlight } from "../../lib/bookshelf"
 
 export default function ShelfStrip() {
   const shelf = getBookshelf()
   const books = shelf.books.slice(0, 6)
-  const highlight = shelf.highlights[0]
+  const highlight = homepageHighlight(shelf.highlights)
   if (books.length === 0 && !highlight) return null
 
   return (
