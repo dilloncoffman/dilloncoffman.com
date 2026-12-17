@@ -7,14 +7,19 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <main className="mx-auto max-w-4xl space-y-2 p-4 sm:space-y-3 sm:px-6 md:py-4">
-      <h1 className="text-2xl font-bold md:text-4xl">About 👋</h1>
-      <h2 className="text-xl font-bold md:text-3xl">
+    <main
+      id="content"
+      className="mx-auto max-w-3xl space-y-5 px-4 py-8 sm:px-6 sm:py-12"
+    >
+      <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">
+        About
+      </h1>
+      <h2 className="font-display text-2xl font-semibold sm:text-3xl">
         Completely Authentic Third Person Bio
       </h2>
-      <p className="text-base sm:text-xl">
-        Dillon Coffman is a developer from Pittsburgh, PA. He graduated in May
-        of 2020 with a Bachelor of Science in Computer Science from{" "}
+      <p className="text-lg leading-relaxed sm:text-xl">
+        Dillon Coffman is a developer. He graduated in May of 2020 with a
+        Bachelor of Science in Computer Science from{" "}
         <Link href="https://www.temple.edu/">Temple University</Link> in
         Philadelphia, PA. He&apos;s currently a{" "}
         <Link href="https://www.linkedin.com/in/dilloncoffman/" noopener>
@@ -29,12 +34,14 @@ export default function About() {
         width={600}
         height={600}
         alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
-        className="mx-auto h-auto w-full max-w-[600px] rounded-xl"
+        className="badge mx-auto h-auto w-full max-w-[600px] object-cover"
         loading="lazy"
         decoding="async"
       />
-      <h2 className="text-xl font-bold md:text-3xl">Hey there!</h2>
-      <p className="text-base sm:text-xl">
+      <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+        Hey there!
+      </h2>
+      <p className="text-lg leading-relaxed sm:text-xl">
         Thanks for checking out my site. This site is a conglomeration of all
         things me. Here you&apos;ll find everything from my thoughts on tech and
         philosophy to little songs and covers I&apos;ve made. Ever since I was
@@ -43,20 +50,18 @@ export default function About() {
         ease when listening to or playing music. You could say music is my.. ...
         jam. Sorry about that.
       </p>
-      <p className="text-base sm:text-xl">
-        In 2022 I took up leathercraft &amp; began creating all kinds of things
-        from wallets to watch straps for family &amp; friends. It wasn&apos;t
-        too far into the year when I decided to spin up{" "}
+      <p className="text-lg leading-relaxed sm:text-xl">
+        In 2022 I took up leathercraft and made wallets, watch straps, and
+        pencil cases for family and friends. I used to make leather goods by
+        hand, and for a while I shared that work as{" "}
         <Link href="https://www.instagram.com/dillonsleatherco/" noopener>
           Dillon&apos;s Leather Co.
-        </Link>{" "}
-        to share my work with others. Don&apos;t hesitate to reach out if
-        you&apos;re looking for a rad new wallet or pencil case 😎
+        </Link>
+        .
       </p>
-      <p className="text-base sm:text-xl">
-        Outside of music and leathercraft, I find myself hacking on side
-        projects. In the past I&apos;ve helped a local nonprofit by building
-        them an{" "}
+      <p className="text-lg leading-relaxed sm:text-xl">
+        Outside of music, I find myself hacking on side projects. In the past
+        I&apos;ve helped a local nonprofit by building them an{" "}
         <Link href="https://walk-our-watershed.netlify.app/" noopener>
           event website
         </Link>{" "}
@@ -64,7 +69,7 @@ export default function About() {
         I&apos;m building projects to make managing a coffee cart easier &amp;
         to spend my time more wisely. More to come!
       </p>
-      <p className="text-base sm:text-xl">
+      <p className="text-lg leading-relaxed sm:text-xl">
         Thanks to University, a couple rad internships, a cool job and an
         insatiable curiosity, I&apos;ve had the opportunity to work with all
         kinds of technology. From writing C programs to developing Android
@@ -82,9 +87,9 @@ export default function About() {
         </Link>
         .
       </p>
-      <p className="text-base sm:text-xl">
-        Want to say 👋? Want to talk tech, music, philosophy or do you need a
-        new wallet? Feel free to reach out any time by{" "}
+      <p className="text-lg leading-relaxed sm:text-xl">
+        Want to say 👋? Want to talk tech, music, or philosophy? Feel free to
+        reach out any time by{" "}
         <Link href="mailto:dillcoff@gmail.com">emailing me</Link>.
       </p>
     </main>

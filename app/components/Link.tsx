@@ -15,7 +15,7 @@ export default function Link({
   return (
     <NextLink
       href={href}
-      className={`${className ?? ""} text-dillon-link-blue no-underline hover:bg-linear-to-t hover:from-[#B3DEFF] hover:to-transparent`}
+      className={`${className ?? ""} text-ink hover:bg-gold font-bold underline decoration-2 underline-offset-[3px]`}
       rel={noopener ? "noreferrer noopener" : undefined}
     >
       {children}

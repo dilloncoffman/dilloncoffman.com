@@ -1,0 +1,435 @@
+{
+  "fallback": false,
+  "source": "Curated from Dillon's Readwise on 2026-12-15. Highlights are the ones tagged \"site\" (plus a theme tag) in Readwise; books are the 15 featured picks.",
+  "updatedAt": "2026-12-15",
+  "tag": "site",
+  "books": [
+    {
+      "id": "47712893",
+      "title": "The Art of Focus",
+      "author": "Dan Koe",
+      "cover": "/bookshelf/covers/47712893.webp",
+      "highlightCount": 135
+    },
+    {
+      "id": "47712880",
+      "title": "Meditations for Mortals",
+      "author": "Oliver Burkeman",
+      "cover": "/bookshelf/covers/47712880.webp",
+      "highlightCount": 109
+    },
+    {
+      "id": "47714272",
+      "title": "Four Thousand Weeks",
+      "author": "Oliver Burkeman",
+      "cover": "/bookshelf/covers/47714272.webp",
+      "highlightCount": 43
+    },
+    {
+      "id": "47714274",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "cover": "/bookshelf/covers/47714274.webp",
+      "highlightCount": 18
+    },
+    {
+      "id": "47714267",
+      "title": "Hidden Potential",
+      "author": "Adam Grant",
+      "cover": "/bookshelf/covers/47714267.webp",
+      "highlightCount": 33
+    },
+    {
+      "id": "59185176",
+      "title": "The Score",
+      "author": "C. Thi Nguyen",
+      "cover": "/bookshelf/covers/59185176.webp",
+      "highlightCount": 35
+    },
+    {
+      "id": "47712889",
+      "title": "The Tools",
+      "author": "Phil Stutz, Barry Michels",
+      "cover": "/bookshelf/covers/47712889.webp",
+      "highlightCount": 56
+    },
+    {
+      "id": "47712886",
+      "title": "Ghost Town Living",
+      "author": "Brent Underwood",
+      "cover": "/bookshelf/covers/47712886.webp",
+      "highlightCount": 33
+    },
+    {
+      "id": "47712888",
+      "title": "Day Trading Attention",
+      "author": "Gary Vaynerchuk",
+      "cover": "/bookshelf/covers/47712888.webp",
+      "highlightCount": 46
+    },
+    {
+      "id": "47714278",
+      "title": "Million Dollar Weekend",
+      "author": "Noah Kagan",
+      "cover": "/bookshelf/covers/47714278.webp",
+      "highlightCount": 22
+    },
+    {
+      "id": "57378479",
+      "title": "The Daily Laws",
+      "author": "Robert Greene",
+      "cover": "/bookshelf/covers/57378479.webp",
+      "highlightCount": 35
+    },
+    {
+      "id": "62390471",
+      "title": "Steal Like an Artist",
+      "author": "Austin Kleon",
+      "cover": "/bookshelf/covers/62390471.webp",
+      "highlightCount": 48
+    },
+    {
+      "id": "62599872",
+      "title": "Show Your Work!",
+      "author": "Austin Kleon",
+      "cover": "/bookshelf/covers/62599872.webp",
+      "highlightCount": 33
+    },
+    {
+      "id": "47714271",
+      "title": "The Practice",
+      "author": "Seth Godin",
+      "cover": "/bookshelf/covers/47714271.webp",
+      "highlightCount": 36
+    },
+    {
+      "id": "64205467",
+      "title": "Piranesi",
+      "author": "Susanna Clarke",
+      "cover": "/bookshelf/covers/64205467.webp",
+      "highlightCount": 7
+    }
+  ],
+  "highlights": [
+    {
+      "id": "1034807574",
+      "text": "Your attention works fine. You don't need to \"fix\" it. You just don't have a target that makes it easy to focus for months on end. You don't have a vision so strong that everything else becomes boring.",
+      "bookId": "62086884",
+      "bookTitle": "Learn Twitter List: July 16",
+      "author": "saved from an X list",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "860527072",
+      "text": "\"The quality of your thoughts is determined by the quality of your reading. Spend more time thinking about the inputs.\"",
+      "bookId": "49420658",
+      "bookTitle": "3-2-1: On the Power of Inputs, How to Build a Creative Career, and the One Habit That Matters Most",
+      "author": "James Clear",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "838237318",
+      "text": "resist the urge to stockpile knowledge.",
+      "bookId": "47712880",
+      "bookTitle": "Meditations for Mortals",
+      "author": "Oliver Burkeman",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "838254780",
+      "text": "Time magnifies the margin between success and failure. It will multiply whatever you feed it. Good habits make time your ally. Bad habits make time your enemy.",
+      "bookId": "47714274",
+      "bookTitle": "Atomic Habits",
+      "author": "James Clear",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "842783638",
+      "text": "Just start.\n\nStart slow if you have to. Start small if you have to. Start privately if you have to.\n\nJust start.",
+      "bookId": "48059338",
+      "bookTitle": "James Clear’s Post",
+      "author": "James Clear",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "911318795",
+      "text": "\"Worrying about the future is like watching a leaf fall and trying to predict where it will land. Stop trying to guess where the wind will blow and get to work.\"",
+      "bookId": "53092130",
+      "bookTitle": "3-2-1: On Thinking Like a Scientist, How to Stand Out From the Crowd, and What Wisdom Looks Like",
+      "author": "James Clear",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "838237331",
+      "text": "you needn’t try to live mentally ten steps ahead of yourself, straining to feel sure about what’s coming later.",
+      "bookId": "47712880",
+      "bookTitle": "Meditations for Mortals",
+      "author": "Oliver Burkeman",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "838254719",
+      "text": "The trouble with attempting to master your time, it turns out, is that time ends up mastering you.",
+      "bookId": "47714272",
+      "bookTitle": "Four Thousand Weeks",
+      "author": "Oliver Burkeman",
+      "theme": "focus-and-time"
+    },
+    {
+      "id": "1041298726",
+      "text": "If you're feeling stuck, remember this: Every time you chase certainty, you create paralysis",
+      "bookId": "62534185",
+      "bookTitle": "Learn Twitter List: August 05",
+      "author": "saved from an X list",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "853171760",
+      "text": "the life-enhancing route is to think of decisions not as things that come along, but as things to go hunting for.",
+      "bookId": "47712880",
+      "bookTitle": "Meditations for Mortals",
+      "author": "Oliver Burkeman",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "911301146",
+      "text": "If your problem doesn’t defy the laws of physics, it’s not an unsolvable problem — regardless of what other people say.",
+      "bookId": "53090771",
+      "bookTitle": "High Agency In 30 Minutes",
+      "author": "George Mack",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "911303160",
+      "text": "Normal is forgotten. Only weird survives.",
+      "bookId": "53090771",
+      "bookTitle": "High Agency In 30 Minutes",
+      "author": "George Mack",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "976187182",
+      "text": "Always stick to what makes you weird, odd, strange, different. That's your source of power.",
+      "bookId": "57378479",
+      "bookTitle": "The Daily Laws",
+      "author": "Robert Greene",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "1038947965",
+      "text": "The reward for always playing it safe is a life filled with regret.",
+      "bookId": "62373645",
+      "bookTitle": "Learn Twitter List: July 24",
+      "author": "saved from an X list",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "838254375",
+      "text": "It’s not about the traits you have—it’s what you decide to do with them. Wherever you are today, there’s no reason why you can’t grow your character skills starting now.",
+      "bookId": "47714267",
+      "bookTitle": "Hidden Potential",
+      "author": "Adam Grant",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "838254362",
+      "text": "ambition is the outcome you want to attain. Aspiration is the person you hope to become.",
+      "bookId": "47714267",
+      "bookTitle": "Hidden Potential",
+      "author": "Adam Grant",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "1002487510",
+      "text": "“Is this the game you really want to be playing?”",
+      "bookId": "59185176",
+      "bookTitle": "The Score",
+      "author": "C. Thi Nguyen",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "1001544415",
+      "text": "what’s easily measurable is rarely the same as what’s really valuable.",
+      "bookId": "59185176",
+      "bookTitle": "The Score",
+      "author": "C. Thi Nguyen",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "838237379",
+      "text": "A dream that is dependent on other people, on a bunch of conditions being right—that’s a dream with no integrity. It’s a hope, a wish, and not something to shoot for. It doesn’t matter until there are boots on the ground, hands in the dirt.",
+      "bookId": "47712886",
+      "bookTitle": "Ghost Town Living",
+      "author": "Brent Underwood",
+      "theme": "agency-and-character"
+    },
+    {
+      "id": "1014323338",
+      "text": "in this universe of rock and fire and ice and infinite space, we are somehow not only here but aware.",
+      "bookId": "60264797",
+      "bookTitle": "A World Appears",
+      "author": "Michael Pollan",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "964470840",
+      "text": "“The universe is full of magical things patiently waiting for our wits to grow sharper.”\n\n— Eden Phillpotts, A Shadow Passes",
+      "bookId": "56711886",
+      "bookTitle": "Learn Twitter List: December 05",
+      "author": "saved from an X list",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "838254383",
+      "text": "there’s no substitute for reading.",
+      "bookId": "47714267",
+      "bookTitle": "Hidden Potential",
+      "author": "Adam Grant",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "1062462209",
+      "text": "The enormity of this task sometimes makes me feel a little dizzy, but as a scientist and an explorer I have a duty to bear witness to the Splendours of the World.",
+      "bookId": "64205467",
+      "bookTitle": "Piranesi",
+      "author": "Susanna Clarke",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "967013695",
+      "text": "how the ability to make connections across disciplines—arts and sciences, humanities and technology—is a key to innovation, imagination, and genius.",
+      "bookId": "56881559",
+      "bookTitle": "Leonardo Da Vinci",
+      "author": "Walter Isaacson",
+      "theme": "mind-and-body"
+    },
+    {
+      "id": "838237419",
+      "text": "make content that gives value to your audience so that you have permission to “ask” for their business down the road.",
+      "bookId": "47712888",
+      "bookTitle": "Day Trading Attention",
+      "author": "Gary Vaynerchuk",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "838254804",
+      "text": "Your customers don’t want more software, they just want solutions",
+      "bookId": "47714278",
+      "bookTitle": "Million Dollar Weekend",
+      "author": "Noah Kagan",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "849221235",
+      "text": "\"The world is big, but industries are small.\n\nAfter a few years, everyone comes to know the quality of your work.\n\nReputation matters.\"",
+      "bookId": "48551024",
+      "bookTitle": "3-2-1: On Grief and Friendship, the Value of Reputation, and Prevailing When You're in a Tight Spot",
+      "author": "James Clear",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "859679461",
+      "text": "You are one nervous publish away from a completely different life trajectory.",
+      "bookId": "49348524",
+      "bookTitle": "Learn Twitter List: March 04",
+      "author": "saved from an X list",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "916654377",
+      "text": "\"Stress and worry tend to be higher before you act.\n\nWithout action, all you can do is worry.\n\nOnce you begin, fear shrinks as you start to influence the outcome.\"",
+      "bookId": "53499148",
+      "bookTitle": "3-2-1: On Making the Most of Shortcuts, How to Reduce Worry, and the Kindness of Mastery",
+      "author": "James Clear",
+      "theme": "audience-and-content"
+    },
+    {
+      "id": "838254586",
+      "text": "People judge an experience largely based on how they felt at its peak and at its end, rather than on the total sum or average of every moment of the experience.",
+      "bookId": "47714270",
+      "bookTitle": "Laws of UX",
+      "author": "Jon Yablonski",
+      "theme": "product-ux-software"
+    },
+    {
+      "id": "838254612",
+      "text": "Since people tend to believe that beautiful experiences also work better, they can be more forgiving when it comes to usability issues.",
+      "bookId": "47714270",
+      "bookTitle": "Laws of UX",
+      "author": "Jon Yablonski",
+      "theme": "product-ux-software"
+    },
+    {
+      "id": "922474685",
+      "text": "create the apps you want to see in the world",
+      "bookId": "53937072",
+      "bookTitle": "Learn Twitter List: August 01",
+      "author": "saved from an X list",
+      "theme": "product-ux-software"
+    },
+    {
+      "id": "916658566",
+      "text": "Before committing to any implementation, test the task manually using real inputs and prompts. If the model can almost get there with help, it’s probably worth building.",
+      "bookId": "53499386",
+      "bookTitle": "The No-Nonsense Approach to AI Agent Development",
+      "author": "Malte Ubl",
+      "theme": "product-ux-software"
+    },
+    {
+      "id": "1042356049",
+      "text": "it’s not enough to be good. In order to be found, you have to be findable.",
+      "bookId": "62599872",
+      "bookTitle": "Show Your Work!",
+      "author": "Austin Kleon",
+      "theme": "creativity"
+    },
+    {
+      "id": "838254674",
+      "text": "The practice is not the means to the output, the practice is the output, because the practice is all we can control.",
+      "bookId": "47714271",
+      "bookTitle": "The Practice",
+      "author": "Seth Godin",
+      "theme": "creativity"
+    },
+    {
+      "id": "1039496883",
+      "text": "Collect books, even if you don’t plan on reading them right away. Nothing is more important than an unread library.",
+      "bookId": "62390471",
+      "bookTitle": "Steal Like an Artist",
+      "author": "Austin Kleon",
+      "theme": "creativity"
+    },
+    {
+      "id": "1048644971",
+      "text": "Attribution is about putting little museum labels next to the stuff you share.",
+      "bookId": "62599872",
+      "bookTitle": "Show Your Work!",
+      "author": "Austin Kleon",
+      "theme": "creativity"
+    },
+    {
+      "id": "838254689",
+      "text": "Art is the generous act of making things better by doing something that might not work.",
+      "bookId": "47714271",
+      "bookTitle": "The Practice",
+      "author": "Seth Godin",
+      "theme": "creativity"
+    },
+    {
+      "id": "1039496898",
+      "text": "“The work you do while you procrastinate is probably the work you should be doing for the rest of your life.” —Jessica Hische",
+      "bookId": "62390471",
+      "bookTitle": "Steal Like an Artist",
+      "author": "Austin Kleon",
+      "theme": "creativity"
+    },
+    {
+      "id": "1040291662",
+      "text": "Step 1: Wonder at something. Step 2: Invite others to wonder with you.",
+      "bookId": "62390471",
+      "bookTitle": "Steal Like an Artist",
+      "author": "Austin Kleon",
+      "theme": "creativity"
+    }
+  ]
+}

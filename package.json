@@ -10,13 +10,15 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/refresh-music.ts --build",
+    "prebuild": "tsx scripts/refresh-music.ts --build && tsx scripts/refresh-bookshelf.ts --build && tsx scripts/refresh-cabinet.ts --build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "export:notion": "tsx scripts/export-notion-blog.ts",
-    "music:refresh": "tsx scripts/refresh-music.ts"
+    "music:refresh": "tsx scripts/refresh-music.ts",
+    "bookshelf:refresh": "tsx scripts/refresh-bookshelf.ts",
+    "cabinet:refresh": "tsx scripts/refresh-cabinet.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

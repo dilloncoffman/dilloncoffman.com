@@ -1,97 +1,108 @@
+import { Suspense } from "react"
 import { SiSpotify } from "react-icons/si"
 import Link from "./components/Link"
-import { getNowPlaying } from "./lib/spotify"
+import CabinetStrip from "./components/home/CabinetStrip"
+import ShelfStrip from "./components/home/ShelfStrip"
+import StreetlightHero from "./components/home/StreetlightHero"
+import { getRequestSite } from "./lib/request-site"
+import { getNowPlaying, type NowPlaying } from "./lib/spotify"
 
 export default async function Home() {
-  const nowPlaying = await getNowPlaying({ revalidate: 600 })
+  const { site } = await getRequestSite()
 
   return (
-    <main className="mx-auto min-h-[80vh] max-w-4xl space-y-2 px-2 py-4 sm:space-y-3 sm:px-6 md:px-4 md:py-4">
-      <img
-        src="/images/dillon-memeoji.png"
-        width={200}
-        height={200}
-        alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
-        className="mx-auto rounded-full"
-        fetchPriority="high"
-        loading="eager"
-        decoding="async"
-      />
-      <section className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
-          Dillon Coffman
-        </h1>
-        <div className="my-2">
-          <Link
-            href="https://github.com/dilloncoffman"
-            className="font-bold md:text-xl"
-            noopener
-          >
-            Developer
-          </Link>
-          ,{" "}
-          <Link href="/music" className="font-bold md:text-xl">
-            Musician
-          </Link>{" "}
-          &{" "}
-          <Link
-            href="https://www.instagram.com/dillonsleatherco/"
-            className="font-bold md:text-xl"
-            noopener
-          >
-            Leatherworker
-          </Link>
-        </div>
-      </section>
-      <section className="rounded-xl bg-white p-4 shadow-lg">
-        <h2 className="text-2xl font-bold italic md:text-4xl">Now</h2>
-        <aside className="my-2">
-          <p className="italic">
+    <main id="content">
+      {site === "does" ? <StreetlightHero /> : null}
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:space-y-10 sm:px-6 sm:py-12">
+        <section className="flex flex-col items-center gap-4 text-center">
+          <img
+            src="/images/dillon-memeoji.png"
+            width={200}
+            height={200}
+            alt="Dillon unsuccessfully trying to pet a Philly bookstore cat"
+            className="border-ink bg-sand h-24 w-24 rounded-full border-[3px] shadow-[4px_4px_0_#332E26]"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+          />
+          <p className="font-display text-2xl leading-tight font-semibold sm:text-3xl">
+            <Link href="https://github.com/dilloncoffman" noopener>
+              Developer
+            </Link>
+            {" & "}
+            <Link href="/music">Musician</Link>
+          </p>
+        </section>
+        <section className="badge p-5 sm:p-7">
+          <h2 className="font-display text-3xl font-semibold italic sm:text-5xl">
+            Now
+          </h2>
+          <p className="mt-3 italic">
             Shout out to{" "}
             <Link href="https://sive.rs/now" noopener>
               Derek Sivers
             </Link>{" "}
             for inspiring this section 🙌
           </p>
-        </aside>
-        <p className="text-base sm:text-xl">
-          Newly married 💍, building side apps with AI agents, and reading more
-          than I scroll. More posts and videos coming soon. In the meantime, you
-          can read more <Link href="/about">about me</Link> 🙂
-        </p>
-      </section>
-      {nowPlaying.isPlaying && (
-        <section className="rounded-xl bg-white p-4 shadow-lg">
-          <h2 className="mb-2 text-2xl font-bold md:text-4xl">Listening to..</h2>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href={nowPlaying.songUrl}
-            className="relative my-2 inline-flex w-full items-center gap-2 rounded-xl border-4 border-dillon-blue p-2 transition-shadow hover:shadow-lg sm:gap-4 sm:p-5"
-          >
-            <div className="w-16 sm:w-32">
-              <img
-                className="max-h-[173px] shadow-xs"
-                src={nowPlaying.albumImageUrl}
-                alt={nowPlaying.album}
-                width={300}
-                height={300}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="flex-1">
-              <p className="component text-lg font-bold sm:text-3xl">
-                {nowPlaying.title}
-              </p>
-              <p className="font-dark text-xs sm:text-xl">{nowPlaying.artist}</p>
-            </div>
-            <div className="absolute bottom-1.5 right-1.5">
-              <SiSpotify color="#1ED760" className="h-4 w-4 sm:h-8 sm:w-8" />
-            </div>
-          </a>
+          <p className="mt-3 text-lg leading-relaxed sm:text-xl">
+            Newly married 💍, building side apps with AI agents, and reading
+            more than I scroll. More posts and videos coming soon. In the
+            meantime, you can read more <Link href="/about">about me</Link> 🙂
+          </p>
         </section>
-      )}
+        <Suspense fallback={null}>
+          <Listening />
+        </Suspense>
+        <ShelfStrip />
+        <CabinetStrip />
+      </div>
     </main>
+  )
+}
+
+async function Listening() {
+  const nowPlaying = await getNowPlaying({ revalidate: 600 })
+  if (!nowPlaying.isPlaying) return null
+  return <NowPlayingCard track={nowPlaying} />
+}
+
+function NowPlayingCard({
+  track,
+}: {
+  track: Extract<NowPlaying, { isPlaying: true }>
+}) {
+  return (
+    <section className="space-y-3">
+      <h2 className="font-display text-3xl font-semibold sm:text-4xl">
+        Listening to..
+      </h2>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={track.songUrl}
+        className="badge badge-link relative flex items-center gap-3 p-3 sm:gap-5 sm:p-5"
+      >
+        <img
+          className="border-ink h-20 w-20 border-[3px] object-cover sm:h-32 sm:w-32"
+          src={track.albumImageUrl}
+          alt={track.album}
+          width={300}
+          height={300}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="min-w-0 flex-1 pr-8">
+          <span className="font-display block text-xl font-semibold sm:text-3xl">
+            {track.title}
+          </span>
+          <span className="mt-1 block text-sm sm:text-lg">{track.artist}</span>
+        </span>
+        <SiSpotify
+          color="#1ED760"
+          aria-hidden="true"
+          className="absolute right-3 bottom-3 h-5 w-5 sm:h-8 sm:w-8"
+        />
+      </a>
+    </section>
   )
 }

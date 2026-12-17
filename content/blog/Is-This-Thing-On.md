@@ -11,7 +11,7 @@ I've planned to begin posting here for the past couple months and I finally deci
 
 ## Who am I?
 
-TLDR: Currently I'm a junior studying Computer Science at Temple University out in good ol'Philadelphia. I'm originally from the Pittsburgh area but wanted to see what life was like outside of the small town I grew up in. Needless to say, I don't voice what sports team I root for that often around here😜 I've played guitar and ukulele for almost 11 years now and recently acquired a suitcase drum.. so that's pretty neat. I started learning to code late in high school and will probably forever be learning something new in the field (hard to outrun that impostor syndrome). You can keep up with what I'm working on tech-wise on my [GitHub](https://github.com/dilloncoffman).
+TLDR: Currently I'm a junior studying Computer Science at Temple University out in good ol'Philadelphia. I wanted to see what life was like outside of the small town I grew up in. Needless to say, I don't voice what sports team I root for that often around here😜 I've played guitar and ukulele for almost 11 years now and recently acquired a suitcase drum.. so that's pretty neat. I started learning to code late in high school and will probably forever be learning something new in the field (hard to outrun that impostor syndrome). You can keep up with what I'm working on tech-wise on my [GitHub](https://github.com/dilloncoffman).
 
 ## What am I working on?
 

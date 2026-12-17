@@ -1,0 +1,426 @@
+{
+  "placeholder": false,
+  "source": "Curated from Dillon's mymind on 2026-12-15. Items are the ones tagged \"public-site\" in mymind. Gear items also carry \"my-gear\".",
+  "updatedAt": "2026-12-15",
+  "tag": "public-site",
+  "items": [
+    {
+      "id": "00000001PwL0O4cCnunc4g",
+      "title": "Motivational Art Card About Creative Unity",
+      "note": "\"Don't worry about unity from piece to piece\": a hand-drawn card from Austin Kleon's Steal Like an Artist.",
+      "image": "/cabinet/images/00000001PwL0O4cCnunc4g.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O546HfRL3y",
+      "title": "Video frame with Ira Glass quote",
+      "note": "Ira Glass on creative work, in red handwriting over a dark frame.",
+      "image": "/cabinet/images/00000001PwL0O546HfRL3y.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4bYa6oG64",
+      "title": "Aldous Huxley Quote on Living Lightly",
+      "note": "Huxley on living lightly, in black type on a wall of orange.",
+      "image": "/cabinet/images/00000001PwL0O4bYa6oG64.webp",
+      "url": "https://x.com/vanschneider/status/2082474952591020540",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4cC9SUhA4",
+      "title": "Austin Kleon Quote from Steal Like an Artist",
+      "note": "Kleon's manifesto: draw, play, write and build the work you want to see done.",
+      "image": "/cabinet/images/00000001PwL0O4cC9SUhA4.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4dxsNGJX2",
+      "title": "LANEY JONES AND THE SPIRITS (Live from Nashville, TN)",
+      "note": "Laney Jones and the Spirits, live from a Nashville living room.",
+      "image": "/cabinet/images/00000001PwL0O4dxsNGJX2.webp",
+      "url": "https://www.youtube.com/watch?v=FSf7cMLOLWo",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0NZPR07ozzu",
+      "title": "Eyes on You",
+      "note": "Eyes on You, from Kings of Leon's Walls.",
+      "image": "/cabinet/images/00000001PwL0NZPR07ozzu.webp",
+      "url": "https://music.apple.com/us/album/eyes-on-you/1487726834?i=1487726976",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0NZTOZS91re",
+      "title": "Chris Stapleton on Learning to Play the Guitar",
+      "note": "Chris Stapleton on learning guitar, and never being done learning.",
+      "image": "/cabinet/images/00000001PwL0NZTOZS91re.webp",
+      "url": "https://youtube.com/watch?v=EUy65CIBJFE",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O54EBFesta",
+      "title": "Beck on Writer's Block and Creative Perfectionism",
+      "note": "Beck on writer's block and creative perfectionism.",
+      "image": "/cabinet/images/00000001PwL0O54EBFesta.webp",
+      "url": "https://www.instagram.com/reel/DgySOD-t3D2/",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4kkB1g5Jm",
+      "title": "Chance the Rapper's Indie Strategy",
+      "note": "Chance the Rapper on giving the music away to build an audience.",
+      "image": "/cabinet/images/00000001PwL0O4kkB1g5Jm.webp",
+      "url": "https://www.instagram.com/reel/Db9KNYUAHmS/",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O5341KFyz6",
+      "title": "Rick Rubin and Alain de Botton on the Hidden Intelligence of the Mind",
+      "note": "Rick Rubin and Alain de Botton on the hidden intelligence of the mind.",
+      "image": "/cabinet/images/00000001PwL0O5341KFyz6.webp",
+      "url": "https://youtube.com/watch?v=QVu8Whf0oow",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpQLgvm",
+      "title": "Foggy Sand Dunes with Trees",
+      "note": "Fog rolling over sand dunes, quiet and pale.",
+      "image": "/cabinet/images/00000001PwL0O4aCpQLgvm.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpMbCyA",
+      "title": "Ocean View Through Arched Tunnel",
+      "note": "A white arch opens onto the sea.",
+      "image": "/cabinet/images/00000001PwL0O4aCpMbCyA.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpPPnI4",
+      "title": "Rocky Shoreline with Calm Sea",
+      "note": "Granite boulders with orange lichen at the edge of a calm sea.",
+      "image": "/cabinet/images/00000001PwL0O4aCpPPnI4.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpQngZi",
+      "title": "Abstract White Stone Sculpture in Riverside Park",
+      "note": "A white abstract sculpture on a misty waterfront lawn.",
+      "image": "/cabinet/images/00000001PwL0O4aCpQngZi.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpOwoO4",
+      "title": "Ocean Wave on Sandy Beach",
+      "note": "A wave folding onto the sand, foam trailing behind it.",
+      "image": "/cabinet/images/00000001PwL0O4aCpOwoO4.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpKAlTW",
+      "title": "Turtle Swimming in a Calm Pond",
+      "note": "A turtle gliding through a still pond.",
+      "image": "/cabinet/images/00000001PwL0O4aCpKAlTW.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpK2Scg",
+      "title": "Canada Goose Family Swimming on a Pond",
+      "note": "A goose family out on the pond, goslings in tow.",
+      "image": "/cabinet/images/00000001PwL0O4aCpK2Scg.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4aCpHNAVq",
+      "title": "Tall Deciduous Trees Against a Clear Blue Sky",
+      "note": "Tall trees reaching into a clear blue sky.",
+      "image": "/cabinet/images/00000001PwL0O4aCpHNAVq.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4XgceMaTC",
+      "title": "Studio Furnis Birch Plywood Bookcase",
+      "note": "A tall, skinny tower of Baltic birch shelves, each one a shallow curved tray that cradles the books.",
+      "image": "/cabinet/images/00000001PwL0O4XgceMaTC.webp",
+      "url": "https://studiofurnis.com/products/bookcase",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4goBAfHpu",
+      "title": "Aeroplane Patent Drawing, 1926",
+      "note": "Sheet 1 of F. McElhaney's aeroplane patent, US 1,576,342, granted March 9, 1926.",
+      "image": "/cabinet/images/00000001PwL0O4goBAfHpu.webp",
+      "url": "",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O4gfPQe72U",
+      "title": "Midori 5 Year Diary",
+      "note": "One page per day, split into five small spaces, so the same date lines up across five years.",
+      "image": "/cabinet/images/00000001PwL0O4gfPQe72U.webp",
+      "url": "https://www.amazon.com/dp/B00NV6KADC",
+      "group": "curiosities"
+    },
+    {
+      "id": "00000001PwL0O55Um5eLaU",
+      "title": "Harmony Juno (Champagne)",
+      "note": "Champagne finish, warm and a little golden.",
+      "image": "/cabinet/images/00000001PwL0O55Um5eLaU.webp",
+      "url": "https://www.harmony.co/products/standard-series-juno-electric-guitar-w-case-rw-fb-champagne",
+      "group": "gear",
+      "category": "guitars",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8HyQ0g",
+      "title": "Fender Deluxe Nashville Telecaster (Daphne Blue)",
+      "note": "Daphne Blue, with a mint pickguard and a row of five knobs.",
+      "image": "/cabinet/images/00000001PwL0O55U8HyQ0g.webp",
+      "url": "https://www.themusiczoo.com/products/fender-deluxe-nashville-telecaster-daphne-blue",
+      "group": "gear",
+      "category": "guitars",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8HRc1a",
+      "title": "Silvertone 1423 Jupiter Reissue (Black Gold Flake)",
+      "note": "Black Gold Flake, with a white pickguard and chrome hardware.",
+      "image": "/cabinet/images/00000001PwL0O55U8HRc1a.webp",
+      "url": "https://www.gearpost.com/products/silvertone-1423-jupiter-black-gold-metallic-flake",
+      "group": "gear",
+      "category": "guitars",
+      "order": 3
+    },
+    {
+      "id": "00000001PwL0O55U8IfS9O",
+      "title": "Squier Classic Vibe '60s Stratocaster (Shell Pink)",
+      "note": "Shell Pink all the way, right down to the headstock.",
+      "image": "/cabinet/images/00000001PwL0O55U8IfS9O.webp",
+      "url": "https://www.chicagomusicexchange.com/products/squier-classic-vibe-60s-stratocaster-shell-pink-2021-1786219",
+      "group": "gear",
+      "category": "guitars",
+      "order": 4
+    },
+    {
+      "id": "00000001PwL0O55U8IyqXu",
+      "title": "2005 Squier Standard Stratocaster (Walnut)",
+      "note": "Walnut body with a black pickguard.",
+      "image": "/cabinet/images/00000001PwL0O55U8IyqXu.webp",
+      "url": "https://reverb.com/item/97062157-2005-squier-standard-stratocaster-electric-guitar-walnut",
+      "group": "gear",
+      "category": "guitars",
+      "order": 5
+    },
+    {
+      "id": "00000001PwL0O55U8II3FC",
+      "title": "Guild T-50 Slim",
+      "note": "A slim hollowbody with f-holes.",
+      "image": "/cabinet/images/00000001PwL0O55U8II3FC.webp",
+      "url": "https://guildguitars.com/electric-guitars/t-50-slim/",
+      "group": "gear",
+      "category": "guitars",
+      "order": 6
+    },
+    {
+      "id": "00000001PwL0O55U8IRC7u",
+      "title": "Harmony Series 6 H620 1x12 20W Combo",
+      "note": "A Harmony tube combo with a navy and cream grille.",
+      "image": "/cabinet/images/00000001PwL0O55U8IRC7u.webp",
+      "url": "https://www.harmony.co/products/h620-tube-combo-guitar-amplifier-110-120us",
+      "group": "gear",
+      "category": "amps",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8J0Twk",
+      "title": "Templo Rambler",
+      "note": "Templo's little battery-powered amp.",
+      "image": "/cabinet/images/00000001PwL0O55U8J0Twk.webp",
+      "url": "https://templodevices.com/",
+      "group": "gear",
+      "category": "amps",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8J9TS8",
+      "title": "Milkman Sound The Amp 50W",
+      "note": "A pedal-sized amp with six knobs and a big blue one.",
+      "image": "/cabinet/images/00000001PwL0O55U8J9TS8.webp",
+      "url": "https://milkmansound.com/products/the-amp",
+      "group": "gear",
+      "category": "amps",
+      "order": 3
+    },
+    {
+      "id": "00000001PwL0O55U8JiLHq",
+      "title": "JAM Pedals Lucydreamer",
+      "note": "Green, with a daisy on the front.",
+      "image": "/cabinet/images/00000001PwL0O55U8JiLHq.webp",
+      "url": "https://www.jampedals.com/products/lucydreamer",
+      "group": "gear",
+      "category": "pedalboard",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8JBkv6",
+      "title": "Chase Bliss Warped Vinyl HiFi",
+      "note": "Lots of tiny knobs and a row of dip switches.",
+      "image": "/cabinet/images/00000001PwL0O55U8JBkv6.webp",
+      "url": "https://www.chasebliss.com/warped-vinyl-hifi",
+      "group": "gear",
+      "category": "pedalboard",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8JKXde",
+      "title": "Walrus Audio Fathom Reverb",
+      "note": "Painted like a moonlit sea, with a walrus on the front.",
+      "image": "/cabinet/images/00000001PwL0O55U8JKXde.webp",
+      "url": "https://www.walrusaudio.com/products/fathom-multi-function-reverb-1",
+      "group": "gear",
+      "category": "pedalboard",
+      "order": 3
+    },
+    {
+      "id": "00000001PwL0O55U8JWQzS",
+      "title": "Deadbeat Analog Delay",
+      "note": "Black, covered in blue triangles.",
+      "image": "/cabinet/images/00000001PwL0O55U8JWQzS.webp",
+      "url": "https://www.effectsdatabase.com/model/deadbeat/delaylaylay",
+      "group": "gear",
+      "category": "pedalboard",
+      "order": 4
+    },
+    {
+      "id": "00000001PwL0O55U8K8g6I",
+      "title": "Benson Deep Sea Diver Fuzz-Echo",
+      "note": "Fuzz and echo in one dark little box.",
+      "image": "/cabinet/images/00000001PwL0O55U8K8g6I.webp",
+      "url": "https://www.bensonamps.com/guitarpedals/deep-sea-diver-fuzz-echo",
+      "group": "gear",
+      "category": "pedalboard",
+      "order": 5
+    },
+    {
+      "id": "00000001PwL0O55U8KgzPW",
+      "title": "Third Man Bumblebuzz",
+      "note": "Black and yellow, like its namesake.",
+      "image": "/cabinet/images/00000001PwL0O55U8KgzPW.webp",
+      "url": "https://thirdmanrecords.com/products/black-bumble-buzz-guitar-pedal",
+      "group": "gear",
+      "category": "off-board pedals",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8KpReM",
+      "title": "Third Man Triplegraph",
+      "note": "Three pedals in one, with little yellow arrows.",
+      "image": "/cabinet/images/00000001PwL0O55U8KpReM.webp",
+      "url": "https://thirdmanrecords.com/products/triplegraph-pedal",
+      "group": "gear",
+      "category": "off-board pedals",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8KyaY0",
+      "title": "TC Electronic Ditto Looper X2",
+      "note": "Two footswitches for twice the looping.",
+      "image": "/cabinet/images/00000001PwL0O55U8KyaY0.webp",
+      "url": "https://www.tcelectronic.com/en/products/0709-AFZ",
+      "group": "gear",
+      "category": "off-board pedals",
+      "order": 3
+    },
+    {
+      "id": "00000001PwL0O55U8KQ396",
+      "title": "Boss Distortion DS-1",
+      "note": "The classic orange Boss box.",
+      "image": "/cabinet/images/00000001PwL0O55U8KQ396.webp",
+      "url": "https://www.boss.info/us/products/ds-1/",
+      "group": "gear",
+      "category": "off-board pedals",
+      "order": 4
+    },
+    {
+      "id": "00000001PwL0O55U8KZc1q",
+      "title": "Strymon Ojai R30",
+      "note": "A low-profile blue power supply.",
+      "image": "/cabinet/images/00000001PwL0O55U8KZc1q.webp",
+      "url": "https://www.strymon.net/product/ojai-r30/",
+      "group": "gear",
+      "category": "power and board",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8L8pa0",
+      "title": "Mono Pedalboard Lite+",
+      "note": "A slim pedalboard with a low profile.",
+      "image": "/cabinet/images/00000001PwL0O55U8L8pa0.webp",
+      "url": "https://monocreators.com/products/pedalboard-lite-plus-black",
+      "group": "gear",
+      "category": "power and board",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8LhcJ2",
+      "title": "Sennheiser e906",
+      "note": "Flat, black, and shaped for guitar cabs.",
+      "image": "/cabinet/images/00000001PwL0O55U8LhcJ2.webp",
+      "url": "https://www.sennheiser.com/en-us/catalog/products/microphones/e-906-500202",
+      "group": "gear",
+      "category": "recording",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8LrIQw",
+      "title": "Focusrite Scarlett 2i2",
+      "note": "Red, with two big gain knobs.",
+      "image": "/cabinet/images/00000001PwL0O55U8LrIQw.webp",
+      "url": "https://focusrite.com/products/scarlett-2i2",
+      "group": "gear",
+      "category": "recording",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8LBGRW",
+      "title": "Teenage Engineering OP-1",
+      "note": "A slim synth with a tiny screen and colorful keys.",
+      "image": "/cabinet/images/00000001PwL0O55U8LBGRW.webp",
+      "url": "https://teenage.engineering/products/op-1/original",
+      "group": "gear",
+      "category": "beat machines",
+      "order": 1
+    },
+    {
+      "id": "00000001PwL0O55U8LKYgM",
+      "title": "Teenage Engineering OP-Z",
+      "note": "Pocket-sized, with rows of rubber buttons.",
+      "image": "/cabinet/images/00000001PwL0O55U8LKYgM.webp",
+      "url": "https://teenage.engineering/products/op-z",
+      "group": "gear",
+      "category": "beat machines",
+      "order": 2
+    },
+    {
+      "id": "00000001PwL0O55U8LTLPO",
+      "title": "Roland SP-404 MKII",
+      "note": "Sixteen pads and a screen full of waveforms.",
+      "image": "/cabinet/images/00000001PwL0O55U8LTLPO.webp",
+      "url": "https://www.roland.com/us/products/sp-404mk2/",
+      "group": "gear",
+      "category": "beat machines",
+      "order": 3
+    }
+  ]
+}
